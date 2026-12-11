@@ -26,7 +26,7 @@
 | `provided port is already allocated` | 31001·31002를 다른 서비스가 쓰고 있다. 앞 서비스를 지운다. |
 | `127.0.0.1:31051`이 안 열림 | 포트 포워딩 게스트 IP·포트 오타. 게스트 포트는 31001이다. |
 | `127.0.0.1:80`이 안 열림(ex07) | 1장 포트 포워딩(80 → 10.0.2.4:80)이 있는지, 5·6장의 nginx 컨테이너가 80을 차지하고 있지 않은지(`docker container ls`) 확인한다. |
-| ExternalName curl이 `Could not resolve host` | coreDNS 문제. 문서의 [명령 14](coreDNS 파드 재시작)를 한다. |
+| ExternalName curl이 `Could not resolve host` | coreDNS 문제. [03-service.md](03-service.md)의 [명령 14] "coreDNS 점검"을 한다. |
 
 ## 04-volume.md
 

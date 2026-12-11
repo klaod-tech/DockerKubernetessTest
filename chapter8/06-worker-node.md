@@ -14,11 +14,11 @@ kubectl get nodes
 ## [명령 2] [server1] hello-world 파드 실행 (8.2.4)
 
 ```bash
-kubectl run hello-world --image=hello-world --restart=Never
+kubectl get pod hello-world || kubectl run hello-world --image=hello-world --restart=Never
 kubectl get pod
 ```
 
-- `Completed`가 나오면 된다. 9장 9.1이 이 파드를 지우는 것부터 시작한다.
+- setting에서 이미 만들었으면 새로 만들지 않고 그대로 보여 준다. `Completed`가 나오면 된다. 9장 9.1이 이 파드를 지우는 것부터 시작한다.
 
 ---
 다음: [07-remove.md](07-remove.md)
