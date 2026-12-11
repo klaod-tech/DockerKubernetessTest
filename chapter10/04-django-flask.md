@@ -10,7 +10,7 @@
 
 ---
 
-## [명령 1] ex03 폴더 만들기 (10.4.1)
+## [명령 1] [server1] ex03 폴더 만들기 (10.4.1)
 
 ```bash
 cd work/ch10/
@@ -20,7 +20,7 @@ cd ex03/
 pwd
 ```
 
-## [명령 2] django 파일 복사
+## [명령 2] [server1] django 파일 복사
 
 ```bash
 cd ..
@@ -33,7 +33,7 @@ cd ex03/
 ls
 ```
 
-## [명령 3] Flask 파일 복사
+## [명령 3] [server1] Flask 파일 복사
 
 ```bash
 cd ..
@@ -51,7 +51,7 @@ ls
 django-deploy.yml  django-service.yml  flask-deploy.yml  flask-service.yml
 ```
 
-## [파일] \~/work/ch10/ex03/django-flask-ingress.yml
+## [파일] [server1] \~/work/ch10/ex03/django-flask-ingress.yml
 
 ```bash
 vim django-flask-ingress.yml
@@ -90,7 +90,7 @@ spec:
 
 ---
 
-## [명령 4] 디플로이먼트 실행 (10.4.2)
+## [명령 4] [server1] 디플로이먼트 실행 (10.4.2)
 
 ```bash
 ls
@@ -99,7 +99,7 @@ kubectl apply -f flask-deploy.yml
 kubectl get all
 ```
 
-## [명령 5] 서비스 실행
+## [명령 5] [server1] 서비스 실행
 
 ```bash
 kubectl apply -f django-service.yml
@@ -115,7 +115,7 @@ flask-service    ClusterIP   10.99.64.86     <none>        80/TCP    5s
 kubernetes       ClusterIP   10.96.0.1       <none>        443/TCP   2d10h
 ```
 
-## [명령 6] 인그레스 실행
+## [명령 6] [server1] 인그레스 실행
 
 ```bash
 kubectl apply -f django-flask-ingress.yml
@@ -123,11 +123,11 @@ kubectl get all
 kubectl get ingress
 ```
 
-## [단계 1] 브라우저 확인
+## [단계 1] [윈도우] 브라우저 확인
 - `127.0.0.1:2000/test01` → django 로켓 화면
 - `127.0.0.1:2000/test02` → `hello world!`
 
-## [명령 7] 정리
+## [명령 7] [server1] 정리
 
 ```bash
 kubectl delete -f django-flask-ingress.yml

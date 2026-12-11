@@ -13,15 +13,15 @@
 
 ---
 
-## [단계 1] 가상머신 켜기
+## [단계 1] [윈도우] 가상머신 켜기
 - VirtualBox에서 `ubuntu-server01` 선택 → **시작(Start)**.
 - 로그인 화면(`myserver01 login:`)이 나올 때까지 기다린다. 이 창에서 로그인하지 않아도 된다.
 
-## [단계 2] PuTTY로 접속
+## [단계 2] [윈도우] PuTTY로 접속
 - PuTTY 실행 → Saved Sessions에서 `ubuntu-server01` 선택 → **Load** → **Open**.
 - `login as:` → `eevee`, `password:` → `1234` (입력해도 화면에 안 보이는 것이 정상).
 
-## [명령 1] 계정·서버 이름 확인
+## [명령 1] [server1] 계정·서버 이름 확인
 
 ```bash
 whoami
@@ -37,7 +37,7 @@ eevee
 myserver01
 ```
 
-## [명령 2] 우분투 버전 확인
+## [명령 2] [server1] 우분투 버전 확인
 
 ```bash
 cat /etc/os-release | grep PRETTY_NAME
@@ -52,7 +52,7 @@ PRETTY_NAME="Ubuntu 22.04.3 LTS"
 ```
 - 업데이트를 했다면 `22.04.5` 등 뒷자리가 다를 수 있다. 22.04면 된다.
 
-## [명령 3] IP 주소와 SSH 확인
+## [명령 3] [server1] IP 주소와 SSH 확인
 
 ```bash
 ifconfig
@@ -71,7 +71,7 @@ enp0s3: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
 ```
 - IP(`10.0.2.4`)는 PC마다 다를 수 있다. 포트 포워딩의 **게스트 IP와 같아야** PuTTY 접속이 된다.
 
-## [명령 4] 작업 폴더 확인
+## [명령 4] [server1] 작업 폴더 확인
 
 ```bash
 ls

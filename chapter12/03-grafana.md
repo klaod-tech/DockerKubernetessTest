@@ -9,7 +9,7 @@
 
 ---
 
-## [명령 1] 그라파나 서비스 확인
+## [명령 1] [server1] 그라파나 서비스 확인
 
 ```bash
 kubectl get svc --namespace mymonitoring
@@ -18,7 +18,7 @@ kubectl get svc {릴리스 이름}-grafana --namespace mymonitoring -o yaml
 
 - `-o yaml`: 오브젝트 전체 설정을 YAML로 본다. `spec.type: ClusterIP`를 확인한다.
 
-## [명령 2] LoadBalancer로 바꾸기
+## [명령 2] [server1] LoadBalancer로 바꾸기
 
 ```bash
 kubectl patch svc {릴리스 이름}-grafana -n mymonitoring -p '{"spec": {"type": "LoadBalancer"}}'
@@ -40,7 +40,7 @@ status:
 
 - `EXTERNAL-IP`(책은 10.0.2.22)와 `80:32138`의 NodePort 숫자를 메모한다.
 
-## [명령 3] 로그인 비밀번호 확인
+## [명령 3] [server1] 로그인 비밀번호 확인
 
 ```bash
 kubectl get secrets {릴리스 이름}-grafana --namespace mymonitoring -o yaml
@@ -50,7 +50,7 @@ kubectl get secrets {릴리스 이름}-grafana --namespace mymonitoring -o jsonp
 - 첫 줄: 시크릿 안에 `admin-user`, `admin-password`가 인코딩된 상태로 보인다.
 - 둘째 줄: 비밀번호만 꺼내 원래 글자로 바꿔 본다. 아이디는 `admin`.
 
-## [단계 1] 포트 포워딩과 로그인
+## [단계 1] [윈도우] 포트 포워딩과 로그인
 VirtualBox 포트 포워딩에 추가:
 
 | 이름 | 프로토콜 | 호스트 IP | 호스트 포트 | 게스트 IP | 게스트 포트 |
@@ -59,7 +59,7 @@ VirtualBox 포트 포워딩에 추가:
 
 - 브라우저 `127.0.0.1:2002` → `Welcome to Grafana` → admin / [명령 3]의 비밀번호.
 
-## [명령 4] (NOTE) 접속이 안 되면 그라파나 파드 재시작
+## [명령 4] [server1] (NOTE) 접속이 안 되면 그라파나 파드 재시작
 
 ```bash
 kubectl get pods -n mymonitoring
@@ -72,15 +72,15 @@ kubectl get pods -n mymonitoring
 
 ---
 
-## [단계 2] 기본 대시보드 보기
+## [단계 2] [윈도우] 기본 대시보드 보기
 - 왼쪽 위 메뉴(≡) → **Dashboards** → **General** 폴더.
 - **CoreDNS**, **Kubernetes / API server** 등을 눌러 본다.
 
-## [단계 3] 대시보드 ID 복사
+## [단계 3] [윈도우] 대시보드 ID 복사
 - 브라우저에서 `https://grafana.com/grafana/dashboards/13332-kube-state-metrics-v2/` 접속.
 - 오른쪽 아래 **Copy ID to clipboard**(ID: `13332`).
 
-## [단계 4] 대시보드 가져오기
+## [단계 4] [윈도우] 대시보드 가져오기
 - 그라파나 메뉴 → **Dashboards** → **New** → **Import**.
 - `Import via grafana.com` 칸에 `13332` → **Load**.
 - 다음 화면 아래쪽 **Prometheus** 칸에서 `Prometheus` 선택 → **Import**.

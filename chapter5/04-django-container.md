@@ -19,7 +19,7 @@
 
 ---
 
-## [명령 1] 실습 폴더 ex02 (호스트)
+## [명령 1] [server1] 실습 폴더 ex02 (호스트)
 
 ```bash
 ls
@@ -31,7 +31,7 @@ mkdir ex02
 cd ex02
 ```
 
-## [명령 2] django 프로젝트 만들기
+## [명령 2] [server1] django 프로젝트 만들기
 
 ```bash
 pyenv activate py3_11_6
@@ -55,7 +55,7 @@ tree ./
         └── wsgi.py
 ```
 
-## [파일] \~/work/ch05/ex02/myapp/myapp/settings.py (한 줄 수정)
+## [파일] [server1] \~/work/ch05/ex02/myapp/myapp/settings.py (한 줄 수정)
 
 ```bash
 cd myapp/myapp/
@@ -69,7 +69,7 @@ ALLOWED_HOSTS = ['*']
 - 원래 `ALLOWED_HOSTS = []`인 줄을 찾아(`/ALLOWED` 검색) 위처럼 바꾼다.
 - `'*'`: 어떤 주소로 들어와도 받는다는 뜻. 작은따옴표로 감싸야 한다.
 
-## [명령 3] DB 초기화하고 실행해 보기
+## [명령 3] [server1] DB 초기화하고 실행해 보기
 
 ```bash
 cd ..
@@ -81,7 +81,7 @@ python manage.py runserver 0.0.0.0:8000
 - `migrate`: django 기본 DB(`db.sqlite3`)에 필요한 표를 만든다. `OK`가 여러 줄 나온다.
 - `runserver 0.0.0.0:8000`: 개발용 서버를 8000번 포트로 켠다. `0.0.0.0`은 바깥 접속도 받는다는 뜻.
 
-## [단계 1] 브라우저 확인
+## [단계 1] [윈도우] 브라우저 확인
 - 윈도우 브라우저에서 `127.0.0.1:8000` → django 로켓 화면이 나오면 성공.
 - 확인 후 PuTTY에서 `Ctrl + C`로 서버를 끈다.
 
@@ -89,7 +89,7 @@ python manage.py runserver 0.0.0.0:8000
 source deactivate
 ```
 
-## [명령 4] ex03 만들기 (ex02 복사)
+## [명령 4] [server1] ex03 만들기 (ex02 복사)
 
 ```bash
 cd ~/work/ch05/
@@ -103,7 +103,7 @@ tree ./ -L 3
 - `cp -r`: 폴더를 안의 내용까지 통째로 복사한다.
 - `tree -L 3`: 3단계 깊이까지만 보여 준다.
 
-## [파일] \~/work/ch05/ex03/requirements.txt
+## [파일] [server1] \~/work/ch05/ex03/requirements.txt
 
 ```bash
 vim requirements.txt
@@ -114,7 +114,7 @@ cat requirements.txt
 django==4.2.7
 ```
 
-## [파일] \~/work/ch05/ex03/Dockerfile
+## [파일] [server1] \~/work/ch05/ex03/Dockerfile
 
 ```bash
 vim Dockerfile
@@ -146,7 +146,7 @@ ls
 Dockerfile  myapp  requirements.txt
 ```
 
-## [명령 5] 이미지 빌드
+## [명령 5] [server1] 이미지 빌드
 
 ```bash
 docker image build . -t myweb01
@@ -156,7 +156,7 @@ docker image ls
 - `build .`: 지금 폴더(Dockerfile이 있는 곳)를 재료로 이미지를 만든다. `-t myweb01`: 이미지 이름(태그).
 - `docker image ls`에 `myweb01`(약 1GB)이 보이면 된다.
 
-## [명령 6] 컨테이너 실행
+## [명령 6] [server1] 컨테이너 실행
 
 ```bash
 docker container run -d -p 8000:8000 myweb01
@@ -165,11 +165,11 @@ docker container ls
 
 - `-d`: 뒤에서 실행. `-p 호스트포트:컨테이너포트`: 가상머신 8000번으로 온 요청을 컨테이너 8000번으로 넘긴다.
 
-## [단계 2] 브라우저 확인
+## [단계 2] [윈도우] 브라우저 확인
 - 윈도우 브라우저 `127.0.0.1:8000` → 같은 로켓 화면이 나오면 컨테이너로 실행된 것이다.
 - 흐름: 윈도우 `127.0.0.1:8000` → (VirtualBox) 가상머신 `:8000` → (도커 `-p`) 컨테이너 `:8000`.
 
-## [명령 7] 컨테이너 IP 확인
+## [명령 7] [server1] 컨테이너 IP 확인
 
 ```bash
 docker network inspect bridge | grep IPv4Address

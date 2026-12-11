@@ -13,13 +13,13 @@
 
 ---
 
-## [단계 1] 도커 허브 둘러보기 (윈도우 브라우저)
+## [단계 1] [윈도우] 도커 허브 둘러보기 (윈도우 브라우저)
 - 윈도우 브라우저에서 `https://hub.docker.com` 접속 → 검색창에 `ubuntu` 검색 → **ubuntu (Docker Official Image)** 클릭.
 - **Tags** 탭에서 받을 수 있는 버전(태그) 목록을 본다.
 - 가상머신과 연결하는 작업이 아니다. **어떤 이미지·태그가 있는지 눈으로 확인만** 한다. 로그인도 필요 없다.
 - 실제로 받는 일은 [명령 2]의 `docker image pull`이 한다. 도커가 처음부터 도커 허브를 기본 저장소로 쓰기 때문에 따로 연동할 필요가 없다.
 
-## [명령 1] hello-world 실행
+## [명령 1] [server1] hello-world 실행
 
 ```bash
 docker run hello-world
@@ -28,7 +28,7 @@ docker run hello-world
 - 3장에서 해 봤다면 이미지가 이미 있어 바로 실행된다.
 - 처음이면 `Unable to find image 'hello-world:latest' locally`가 나오고 자동으로 내려받는다. 이미지를 받은 적이 없으니 당연한 메시지이다.
 
-## [명령 2] ubuntu 이미지 받기
+## [명령 2] [server1] ubuntu 이미지 받기
 
 ```bash
 docker image pull ubuntu
@@ -46,7 +46,7 @@ Status: Downloaded newer image for ubuntu:latest
 docker.io/library/ubuntu:latest
 ```
 
-## [명령 3] python 3.11.6 이미지 받기
+## [명령 3] [server1] python 3.11.6 이미지 받기
 
 ```bash
 docker image pull python:3.11.6
@@ -54,7 +54,7 @@ docker image pull python:3.11.6
 
 - `이미지:태그` 형식으로 버전을 정해서 받는다.
 
-## [명령 4] 이미지 목록 확인
+## [명령 4] [server1] 이미지 목록 확인
 
 ```bash
 docker image ls

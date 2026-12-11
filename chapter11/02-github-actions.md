@@ -10,15 +10,15 @@
 
 ---
 
-## [단계 1] 저장소 만들기
+## [단계 1] [윈도우] 저장소 만들기
 - 깃허브 오른쪽 위 `+` → **New repository**.
 - Repository name: `github-actions-practice`, **Public** → **Create repository**.
 
-## [단계 2] 워크플로 화면 열기
+## [단계 2] [윈도우] 워크플로 화면 열기
 - 저장소의 **Actions** 탭 → **set up a workflow yourself**.
 - `github-actions-practice/.github/workflows/main.yml` 편집 화면이 열린다.
 
-## [파일] .github/workflows/main.yml (깃허브 웹 편집기)
+## [파일] [server1] .github/workflows/main.yml (깃허브 웹 편집기)
 
 ```yaml
 name: HelloWorld
@@ -38,10 +38,10 @@ jobs:
 - `echo`: 작업(job) 이름. `runs-on: ubuntu-latest`에서 돈다.
 - `steps`의 `run`: 실행할 셸 명령.
 
-## [단계 3] 커밋
+## [단계 3] [윈도우] 커밋
 - 오른쪽 위 **Commit changes...** → 다시 **Commit changes**.
 
-## [단계 4] 결과 확인
+## [단계 4] [윈도우] 결과 확인
 - **Actions** 탭 → `Create main.yml` → `echo` → `hello` 단계를 펼친다.
 
 **▼ 출력값**
@@ -52,7 +52,7 @@ Hello, Github Actions!
 
 ---
 
-## [명령 1] ex01 폴더
+## [명령 1] [server1] ex01 폴더
 
 ```bash
 cd work/
@@ -65,10 +65,10 @@ ls
 cd ex01
 ```
 
-## [단계 5] 저장소 주소 복사
+## [단계 5] [윈도우] 저장소 주소 복사
 - 저장소 **Code** 탭 → 초록 **Code** 버튼 → HTTPS 주소 복사.
 
-## [명령 2] 저장소 내려받기
+## [명령 2] [server1] 저장소 내려받기
 
 ```bash
 git clone https://github.com/{깃허브 ID}/github-actions-practice.git  # ★ 변경 (책: git clone https://깃허브.com/losskatsu/github-actions-practice.git)
@@ -86,7 +86,7 @@ cd ../..
 
 ---
 
-## [파일] \~/work/ch11/ex01/github-actions-practice/Dockerfile (11.3.2)
+## [파일] [server1] \~/work/ch11/ex01/github-actions-practice/Dockerfile (11.3.2)
 
 ```bash
 vim Dockerfile
@@ -111,7 +111,7 @@ EXPOSE 8001
 
 - 10장 Flask Dockerfile과 같은 내용이다(파이썬 3.11.2).
 
-## [파일] \~/work/ch11/ex01/github-actions-practice/requirements.txt
+## [파일] [server1] \~/work/ch11/ex01/github-actions-practice/requirements.txt
 
 ```bash
 vim requirements.txt
@@ -122,7 +122,7 @@ flask==2.3.1
 gunicorn==20.1.0
 ```
 
-## [파일] \~/work/ch11/ex01/github-actions-practice/myapp/main.py
+## [파일] [server1] \~/work/ch11/ex01/github-actions-practice/myapp/main.py
 
 ```bash
 mkdir myapp
@@ -143,7 +143,7 @@ if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8001)
 ```
 
-## [파일] \~/work/ch11/ex01/github-actions-practice/.github/workflows/flask-test.yml
+## [파일] [server1] \~/work/ch11/ex01/github-actions-practice/.github/workflows/flask-test.yml
 
 ```bash
 cd ..
@@ -198,7 +198,7 @@ jobs:
 - `setup-python`: 파이썬 3.11을 준비한다.
 - 그다음 단계에서 도커 이미지를 빌드 → 컨테이너 실행 → 10초 뒤 `curl`로 접속 테스트 → 컨테이너 정리.
 
-## [명령 3] 올리기
+## [명령 3] [server1] 올리기
 
 ```bash
 cd ../../
@@ -222,7 +222,7 @@ To https://github.com/{깃허브 ID}/github-actions-practice.git
    eb3e4b5..f80a314  main -> main
 ```
 
-## [단계 6] 결과 확인
+## [단계 6] [윈도우] 결과 확인
 - **Actions** 탭 → `flask docker test` → `build` → `Test Flask app` 단계에 `hello world!`가 보이면 성공.
 
 ---

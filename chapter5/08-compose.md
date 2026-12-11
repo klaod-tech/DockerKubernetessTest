@@ -20,22 +20,20 @@
 
 ---
 
-## [명령 1] 도커 컴포즈 확인
+## [명령 1] [server1] 도커 컴포즈 확인
 
 ```bash
-sudo apt-get update
-sudo apt-get install docker-compose-plugin
 docker compose version
 ```
 
-- 3장에서 이미 설치했으므로 `already the newest version`이 나와도 정상이다.
+- 실습 환경 구축 때 이미 설치되어 있으므로 버전만 확인한다(다시 설치하지 않는다).
 
 **▼ 출력값 (예시)**
 ```
 Docker Compose version v2.x.x
 ```
 
-## [명령 2] ex09 만들기 (ex07 복사)
+## [명령 2] [server1] ex09 만들기 (ex07 복사)
 
 ```bash
 cd work/ch05
@@ -48,7 +46,7 @@ ls
 
 - `myDjango03`, `myNginx03`, `myPostgres03`이 있다(06에서 만든 것과 같다).
 
-## [파일] \~/work/ch05/ex09/docker-compose.yml
+## [파일] [server1] \~/work/ch05/ex09/docker-compose.yml
 
 ```bash
 vim docker-compose.yml
@@ -99,7 +97,7 @@ volumes:
 - 맨 아래 `networks:`, `volumes:`는 컴포즈가 **새로 만들** 네트워크·볼륨 이름을 적는 곳이다.
 - 들여쓰기는 **띄어쓰기 2칸**. 탭을 쓰면 오류가 난다.
 
-## [명령 3] 빌드하고 실행
+## [명령 3] [server1] 빌드하고 실행
 
 ```bash
 ls
@@ -111,7 +109,7 @@ docker container ls
 - 컨테이너 이름은 `폴더명-서비스명-1`(예: `ex09-djangotest-1`)로 붙는다.
 - 브라우저 `127.0.0.1:80` → django 로켓 화면.
 
-## [명령 4] DB 연결 확인
+## [명령 4] [server1] DB 연결 확인
 
 ```bash
 docker container exec -it {ex09-djangotest-1 ID} /bin/bash
@@ -120,7 +118,7 @@ python manage.py inspectdb
 exit
 ```
 
-## [명령 5] 내리기
+## [명령 5] [server1] 내리기
 
 ```bash
 docker compose down
@@ -128,7 +126,7 @@ docker compose down
 
 - `down`: 컴포즈로 켠 컨테이너와 네트워크를 멈추고 **지운다**. 볼륨(`composevol01`)은 남는다.
 
-## [명령 6] ex10 만들기 (ex08 복사, 로컬 PostgreSQL 사용)
+## [명령 6] [server1] ex10 만들기 (ex08 복사, 로컬 PostgreSQL 사용)
 
 ```bash
 cd ~/work/ch05
@@ -141,7 +139,7 @@ ls
 
 - `myDjango04`(HOST=172.17.0.1), `myNginx04`가 있다. 07에서 설치한 가상머신의 PostgreSQL을 쓴다.
 
-## [파일] \~/work/ch05/ex10/docker-compose.yml
+## [파일] [server1] \~/work/ch05/ex10/docker-compose.yml
 
 ```bash
 vim docker-compose.yml
@@ -173,7 +171,7 @@ networks:
 
 - PostgreSQL이 컨테이너가 아니므로 `postgrestest` 서비스와 `volumes:`가 없다.
 
-## [명령 7] 실행하고 확인
+## [명령 7] [server1] 실행하고 확인
 
 ```bash
 ls
@@ -187,7 +185,7 @@ exit
 
 - 브라우저 `127.0.0.1:80` → django 로켓 화면.
 
-## [명령 8] 내리기
+## [명령 8] [server1] 내리기
 
 ```bash
 docker compose down

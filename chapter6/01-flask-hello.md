@@ -9,14 +9,14 @@
 
 ---
 
-## [명령 1] Flask 설치 (가상 환경)
+## [명령 1] [server1] Flask 설치 (가상 환경)
 
 ```bash
 pyenv activate py3_11_6
 pip install flask
 ```
 
-## [명령 2] 설치 확인
+## [명령 2] [server1] 설치 확인
 
 ```bash
 python
@@ -35,7 +35,7 @@ source deactivate
 
 - `version('flask')`: 설치된 Flask 버전을 문자열로 보여 준다(예: `'3.0.0'` 이상).
 
-## [단계 1] 포트 포워딩 추가 (VirtualBox)
+## [단계 1] [윈도우] 포트 포워딩 추가 (VirtualBox)
 - **도구** → **네트워크** → **NAT Networks** → `NatNetwork` → **Port Forwarding** → **+** 두 번.
 
 | 이름 | 프로토콜 | 호스트 포트 | 게스트 IP | 게스트 포트 |
@@ -45,7 +45,7 @@ source deactivate
 
 - **적용**. 이제 22·8000·80·8001·81 다섯 개가 연결되어 있다.
 
-## [명령 3] 실습 폴더 만들기
+## [명령 3] [server1] 실습 폴더 만들기
 
 ```bash
 ls
@@ -62,7 +62,7 @@ ls
 cd myapp/
 ```
 
-## [파일] \~/work/ch06/ex01/myapp/main.py
+## [파일] [server1] \~/work/ch06/ex01/myapp/main.py
 
 ```bash
 vim main.py
@@ -85,7 +85,7 @@ if __name__ == '__main__':
 - `@app.route('/')`: 주소 `/`로 들어오면 바로 아래 함수를 실행해 `hello world!`를 돌려준다.
 - `app.run(host='0.0.0.0', port=8001)`: 파일을 직접 실행했을 때 모든 주소에서 8001번으로 받는다.
 
-## [명령 4] 실행
+## [명령 4] [server1] 실행
 
 ```bash
 pyenv activate py3_11_6
@@ -100,7 +100,7 @@ python main.py
 Press CTRL+C to quit
 ```
 
-## [단계 2] 브라우저 확인
+## [단계 2] [윈도우] 브라우저 확인
 - `127.0.0.1:8001` → `hello world!`가 보이면 성공.
 - PuTTY에 접속 기록(`"GET / HTTP/1.1" 200`)이 찍힌다. `Ctrl + C`로 끈다.
 

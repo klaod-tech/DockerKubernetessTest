@@ -12,7 +12,7 @@
 
 ---
 
-## [명령 1] 네트워크 목록 (터미널 2)
+## [명령 1] [server1] 네트워크 목록 (터미널 2)
 
 ```bash
 docker network ls
@@ -26,7 +26,7 @@ NETWORK ID     NAME      DRIVER    SCOPE
 3c4d5e6f7a8b   none      null      local
 ```
 
-## [명령 2] host 네트워크로 실행 (터미널 1)
+## [명령 2] [server1] host 네트워크로 실행 (터미널 1)
 
 ```bash
 docker container run -it --network=host my-ubuntu:0.1
@@ -38,7 +38,7 @@ exit
 - `ifconfig` 결과가 터미널 2(호스트)의 `ifconfig`과 같다. `docker0`, `enp0s3`(`10.0.2.4`) 등이 그대로 보인다.
 - 프롬프트의 이름도 컨테이너 ID 대신 `myserver01`로 보인다.
 
-## [명령 3] none 네트워크로 실행 (터미널 1)
+## [명령 3] [server1] none 네트워크로 실행 (터미널 1)
 
 ```bash
 docker container run -it --network=none my-ubuntu:0.1

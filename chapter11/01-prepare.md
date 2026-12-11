@@ -8,7 +8,7 @@
 
 ---
 
-## [명령 1] MetalLB 확인 (11.2.1)
+## [명령 1] [server1] MetalLB 확인 (11.2.1)
 
 ```bash
 helm ls --namespace mymetallb
@@ -21,12 +21,12 @@ NAME                 NAMESPACE   REVISION   STATUS     CHART             APP VER
 metallb-1699835903   mymetallb   1          deployed   metallb-0.13.12   v0.13.12
 ```
 
-## [단계 1] 깃허브 가입 (11.2.2)
+## [단계 1] [윈도우] 깃허브 가입 (11.2.2)
 - `github.com` → **Sign up**으로 가입한다. 계정이 있으면 **Sign in**.
 
 ---
 
-## [명령 2] 깃 설치와 사용자 설정 (11.2.3)
+## [명령 2] [server1] 깃 설치와 사용자 설정 (11.2.3)
 
 ```bash
 sudo apt install git-all

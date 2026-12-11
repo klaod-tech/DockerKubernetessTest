@@ -9,7 +9,7 @@
 
 ---
 
-## [명령 1] 클러스터 정보
+## [명령 1] [server1] 클러스터 정보
 
 ```bash
 kubectl cluster-info
@@ -22,7 +22,7 @@ Kubernetes control plane is running at https://10.0.2.4:6443
 CoreDNS is running at https://10.0.2.4:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
 ```
 
-## [명령 2] 파드 보기와 지우기
+## [명령 2] [server1] 파드 보기와 지우기
 
 ```bash
 kubectl get pod
@@ -42,7 +42,7 @@ pod "hello-world" deleted
 No resources found in default namespace.
 ```
 
-## [명령 3] 재시작 정책 Always로 실행
+## [명령 3] [server1] 재시작 정책 Always로 실행
 
 ```bash
 kubectl run hello-world --image=hello-world --restart=Always
@@ -59,7 +59,7 @@ NAME          READY   STATUS             RESTARTS      AGE
 hello-world   0/1     CrashLoopBackOff   3 (30s ago)   1m
 ```
 
-## [명령 4] 지우기(안 지워질 때 강제)
+## [명령 4] [server1] 지우기(안 지워질 때 강제)
 
 ```bash
 kubectl delete pod hello-world
@@ -71,7 +71,7 @@ kubectl delete pod hello-world --grace-period=0 --force
 
 ---
 
-## [명령 5] ex01 폴더 만들기
+## [명령 5] [server1] ex01 폴더 만들기
 
 ```bash
 cd ~/work
@@ -81,7 +81,7 @@ mkdir ex01
 cd ex01
 ```
 
-## [파일] \~/work/ch09/ex01/nginx-test01.yml
+## [파일] [server1] \~/work/ch09/ex01/nginx-test01.yml
 
 ```bash
 vim nginx-test01.yml
@@ -102,7 +102,7 @@ spec:
 - `metadata.name: nginx01`: 파드 이름.
 - `containers`: 파드 안에 넣을 컨테이너 목록. 여기서는 nginx 컨테이너 한 개.
 
-## [명령 6] YAML로 파드 만들기와 지우기
+## [명령 6] [server1] YAML로 파드 만들기와 지우기
 
 ```bash
 kubectl apply -f nginx-test01.yml

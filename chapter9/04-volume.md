@@ -13,7 +13,7 @@
 
 ---
 
-## [명령 1] ex09 폴더 (emptyDir)
+## [명령 1] [server1] ex09 폴더 (emptyDir)
 
 ```bash
 cd ~/work/ch09
@@ -21,7 +21,7 @@ mkdir ex09
 cd ex09
 ```
 
-## [파일] \~/work/ch09/ex09/volume-test01.yml
+## [파일] [server1] \~/work/ch09/ex09/volume-test01.yml
 
 ```bash
 vim volume-test01.yml
@@ -47,7 +47,7 @@ spec:
 - `volumes.emptyDir: {}`: 빈 임시 볼륨을 만든다.
 - `volumeMounts.mountPath: /mount01`: 그 볼륨을 컨테이너의 `/mount01`에 붙인다.
 
-## [명령 2] 실행과 확인
+## [명령 2] [server1] 실행과 확인
 
 ```bash
 kubectl apply -f volume-test01.yml
@@ -69,7 +69,7 @@ test.txt
 
 ---
 
-## [명령 3] [03] hostPath용 폴더 만들기
+## [명령 3] [server3] hostPath용 폴더 만들기
 
 ```bash
 ssh myserver03
@@ -80,7 +80,7 @@ exit
 
 - 파드가 myserver03에서 돌 때 쓸 폴더이다. 03의 홈에 `work` 폴더가 없으면 `mkdir -p work/volhost01`.
 
-## [명령 4] [01] ex10 폴더 (hostPath)
+## [명령 4] [server1] ex10 폴더 (hostPath)
 
 ```bash
 cd ~/work/ch09
@@ -91,7 +91,7 @@ kubectl get nodes --show-labels
 
 - `--show-labels`: 노드에 붙은 라벨을 본다. `kubernetes.io/hostname=myserver03` 라벨로 파드를 보낼 노드를 고른다.
 
-## [파일] \~/work/ch09/ex10/volume-test02.yml
+## [파일] [server1] \~/work/ch09/ex10/volume-test02.yml
 
 ```bash
 vim volume-test02.yml
@@ -122,7 +122,7 @@ spec:
 - `hostPath.path`: 노드(myserver03)의 실제 폴더 경로.
 - `type: DirectoryOrCreate`: 폴더가 없으면 만든다.
 
-## [파일] \~/work/ch09/ex10/volume-test03.yml
+## [파일] [server1] \~/work/ch09/ex10/volume-test03.yml
 
 ```bash
 vim volume-test03.yml
@@ -151,7 +151,7 @@ spec:
 
 - 같은 경로지만 **myserver02**에 띄운다. hostPath는 노드마다 따로라서 03에서 만든 파일이 02 파드에는 안 보인다.
 
-## [명령 5] 실행과 확인
+## [명령 5] [server1] 실행과 확인
 
 ```bash
 kubectl apply -f volume-test02.yml
@@ -170,7 +170,7 @@ exit
 - 02 파드에서 만든 `test.txt`가 myserver03의 `~/work/volhost01`에 생긴다(`ssh myserver03` 후 `ls work/volhost01`로 확인 가능).
 - 03 파드(myserver02)의 `mount01`은 비어 있다.
 
-## [명령 6] 정리
+## [명령 6] [server1] 정리
 
 ```bash
 kubectl delete -f volume-test02.yml
@@ -179,7 +179,7 @@ kubectl delete -f volume-test03.yml
 
 ---
 
-## [명령 7] [모든 노드] NFS 프로그램 설치
+## [명령 7] [server1·server2·server3] NFS 프로그램 설치
 
 ```bash
 sudo apt install nfs-common
@@ -187,7 +187,7 @@ sudo apt install nfs-common
 
 - 세 노드 모두 설치한다(파드가 어느 노드에서든 NFS를 붙일 수 있어야 한다).
 
-## [명령 8] [03] NFS 서버 설정
+## [명령 8] [server3] NFS 서버 설정
 
 ```bash
 sudo apt install nfs-kernel-server
@@ -195,7 +195,7 @@ sudo mkdir /tmp/k8s-pv
 sudo vim /etc/exports
 ```
 
-## [파일] /etc/exports (myserver03, 맨 아래에 추가)
+## [파일] [server3] /etc/exports (myserver03, 맨 아래에 추가)
 
 ```text
 /tmp/k8s-pv 10.0.2.5(rw,no_root_squash)
@@ -209,7 +209,7 @@ sudo systemctl restart nfs-server
 sudo systemctl status nfs-server
 ```
 
-## [명령 9] [01] ex11 폴더 (PV·PVC)
+## [명령 9] [server1] ex11 폴더 (PV·PVC)
 
 ```bash
 cd ~/work/ch09
@@ -217,7 +217,7 @@ mkdir ex11
 cd ex11
 ```
 
-## [파일] \~/work/ch09/ex11/volume-test04-1-pv.yml
+## [파일] [server1] \~/work/ch09/ex11/volume-test04-1-pv.yml
 
 ```bash
 vim volume-test04-1-pv.yml
@@ -245,7 +245,7 @@ spec:
 - `persistentVolumeReclaimPolicy: Retain`: PVC를 지워도 데이터를 남긴다.
 - `nfs.server`, `nfs.path`: myserver03의 NFS 공유 폴더.
 
-## [파일] \~/work/ch09/ex11/volume-test04-2-pvc.yml
+## [파일] [server1] \~/work/ch09/ex11/volume-test04-2-pvc.yml
 
 ```bash
 vim volume-test04-2-pvc.yml
@@ -267,7 +267,7 @@ spec:
 
 - `storage: 30Mi`를 요청한다. `storageClassName`이 PV와 같아서 pv-01에 연결된다.
 
-## [파일] \~/work/ch09/ex11/volume-test04-3-pod.yml
+## [파일] [server1] \~/work/ch09/ex11/volume-test04-3-pod.yml
 
 ```bash
 vim volume-test04-3-pod.yml
@@ -295,7 +295,7 @@ spec:
 
 - `claimName: pvc-01`: 위 PVC를 볼륨으로 쓴다. NFS를 10.0.2.5에만 열었으므로 파드를 myserver02로 보낸다.
 
-## [명령 10] 실행과 확인
+## [명령 10] [server1] 실행과 확인
 
 ```bash
 kubectl apply -f volume-test04-1-pv.yml
@@ -318,7 +318,7 @@ NAME                           STATUS   VOLUME   CAPACITY   ACCESS MODES   STORA
 persistentvolumeclaim/pvc-01   Bound    pv-01    100Mi      RWO            pv-test-01
 ```
 
-## [명령 11] [03] NFS 폴더에 파일이 생겼는지 확인
+## [명령 11] [server3] NFS 폴더에 파일이 생겼는지 확인
 
 ```bash
 ls /tmp/k8s-pv
@@ -329,7 +329,7 @@ ls /tmp/k8s-pv
 test.txt
 ```
 
-## [명령 12] [01] 정리
+## [명령 12] [server1] 정리
 
 ```bash
 kubectl delete -f volume-test04-3-pod.yml

@@ -9,7 +9,7 @@
 
 ---
 
-## [명령 1] 실습 폴더 만들기 (터미널 1, 호스트)
+## [명령 1] [server1] 실습 폴더 만들기 (터미널 1, 호스트)
 
 ```bash
 cd work/
@@ -23,7 +23,7 @@ cd ex01/
 
 - `~/work/ch04/ex01` 폴더를 만들고 들어간다. 앞으로 장·실습마다 이렇게 폴더를 나눈다.
 
-## [파일] \~/work/ch04/ex01/test01.txt
+## [파일] [server1] \~/work/ch04/ex01/test01.txt
 
 ```bash
 vim test01.txt
@@ -35,7 +35,7 @@ Hello, I am Cheolwon.
 
 - `i` → 위 한 줄 입력 → `ESC` → `:wq`.
 
-## [명령 2] 파일 확인 (터미널 1, 호스트)
+## [명령 2] [server1] 파일 확인 (터미널 1, 호스트)
 
 ```bash
 cat test01.txt
@@ -48,7 +48,7 @@ Hello, I am Cheolwon.
 /home/eevee/work/ch04/ex01
 ```
 
-## [명령 3] ubuntu 컨테이너 들어가기 (터미널 1)
+## [명령 3] [server1] ubuntu 컨테이너 들어가기 (터미널 1)
 
 ```bash
 docker container run -it ubuntu
@@ -59,7 +59,7 @@ ls
 
 - 컨테이너의 `/home`은 비어 있다.
 
-## [명령 4] 호스트 → 컨테이너 복사 (터미널 2, 호스트)
+## [명령 4] [server1] 호스트 → 컨테이너 복사 (터미널 2, 호스트)
 
 ```bash
 cd ~/work/ch04/ex01/
@@ -76,7 +76,7 @@ docker container cp ./test01.txt {ubuntu 컨테이너 ID}:/home
 Successfully copied 2.05kB to 67f64db65b10:/home
 ```
 
-## [명령 5] 컨테이너에서 확인하고 복사본 만들기 (터미널 1, 컨테이너 안 `/home`)
+## [명령 5] [server1] 컨테이너에서 확인하고 복사본 만들기 (터미널 1, 컨테이너 안 `/home`)
 
 ```bash
 ls
@@ -97,7 +97,7 @@ test01.txt  test02.txt
 test01.txt  test02.txt
 ```
 
-## [명령 6] 컨테이너 → 호스트 복사 (터미널 2, 호스트)
+## [명령 6] [server1] 컨테이너 → 호스트 복사 (터미널 2, 호스트)
 
 ```bash
 docker cp {ubuntu 컨테이너 ID}:/home/test02.txt /home/eevee/work/ch04/ex01
@@ -114,7 +114,7 @@ test01.txt  test02.txt
 Hello, I am Cheolwon.
 ```
 
-## [명령 7] 컨테이너에서 나오기 (터미널 1)
+## [명령 7] [server1] 컨테이너에서 나오기 (터미널 1)
 
 ```bash
 exit

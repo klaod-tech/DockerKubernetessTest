@@ -9,7 +9,7 @@
 
 ---
 
-## [명령 1] ex02 폴더 만들기
+## [명령 1] [server1] ex02 폴더 만들기
 
 ```bash
 cd work/ch10/
@@ -20,7 +20,7 @@ cd ex02
 pwd
 ```
 
-## [명령 2] 6장 폴더 복사
+## [명령 2] [server1] 6장 폴더 복사
 
 ```bash
 cd
@@ -39,7 +39,7 @@ myFlask02  myNginx02f
 
 ---
 
-## [명령 3] Flask 파일 확인 (10.3.2)
+## [명령 3] [server1] Flask 파일 확인 (10.3.2)
 
 ```bash
 cd myFlask02/
@@ -56,7 +56,7 @@ ls
 
 - 세 파일 모두 6장 그대로 쓴다. 수정할 곳이 없다.
 
-## [파일] \~/work/ch10/ex02/myFlask02/Dockerfile (확인만)
+## [파일] [server1] \~/work/ch10/ex02/myFlask02/Dockerfile (확인만)
 
 ```dockerfile
 FROM python:3.11.6
@@ -75,25 +75,25 @@ CMD gunicorn --bind 0.0.0.0:8001 main:app
 EXPOSE 8001
 ```
 
-## [파일] \~/work/ch10/ex02/myFlask02/requirements.txt (확인만)
+## [파일] [server1] \~/work/ch10/ex02/myFlask02/requirements.txt (확인만)
 
 ```text
 flask==3.0.0
 gunicorn==20.1.0
 ```
 
-## [명령 4] Flask 이미지 빌드
+## [명령 4] [server1] Flask 이미지 빌드
 
 ```bash
 docker image build . -t myflask_ch10:0.2
 docker image ls
 ```
 
-## [단계 1] 도커 허브 저장소 만들기
+## [단계 1] [윈도우] 도커 허브 저장소 만들기
 - `hub.docker.com` → Repositories → **Create repository**.
 - Repository Name: `myflask_ch10`, **Public** → **Create**.
 
-## [명령 5] 로그인과 업로드
+## [명령 5] [server1] 로그인과 업로드
 
 ```bash
 docker login
@@ -105,7 +105,7 @@ docker push {도커 허브 ID}/myflask_ch10:0.2
 
 ---
 
-## [명령 6] Nginx 설정 수정 (10.3.3)
+## [명령 6] [server1] Nginx 설정 수정 (10.3.3)
 
 ```bash
 cd ~/work/ch10/ex02/
@@ -115,7 +115,7 @@ ls
 vim default.conf
 ```
 
-## [파일] \~/work/ch10/ex02/myNginx02f/default.conf
+## [파일] [server1] \~/work/ch10/ex02/myNginx02f/default.conf
 
 ```nginx
 server{
@@ -131,14 +131,14 @@ server{
 - `listen 81` → **80**.
 - `upstream` 블록을 지우고 `proxy_pass http://127.0.0.1:8001`(같은 파드의 Flask)로 바꾼다.
 
-## [명령 7] Nginx 이미지 빌드와 업로드
+## [명령 7] [server1] Nginx 이미지 빌드와 업로드
 
 ```bash
 docker image build . -t mynginxf_ch10:0.3
 docker image ls
 ```
 
-## [단계 2] 도커 허브 저장소 만들기
+## [단계 2] [윈도우] 도커 허브 저장소 만들기
 - Repository Name: `mynginxf_ch10`, **Public** → **Create**.
 
 ```bash
@@ -155,7 +155,7 @@ myflask_ch10    0.2   931efe2c7e2b   10 days ago      1.04GB
 
 ---
 
-## [파일] \~/work/ch10/ex02/flask-deploy.yml (10.3.4)
+## [파일] [server1] \~/work/ch10/ex02/flask-deploy.yml (10.3.4)
 
 ```bash
 cd ~/work/ch10/ex02/
@@ -191,7 +191,7 @@ spec:
 
 - 컨테이너 `nginx-f`(80) + `flask-web`(8001). `eeveek8s`는 내 도커 허브 ID로 바꿔 쓴다.
 
-## [명령 8] 디플로이먼트 실행
+## [명령 8] [server1] 디플로이먼트 실행
 
 ```bash
 ls
@@ -199,7 +199,7 @@ kubectl apply -f flask-deploy.yml
 kubectl get all
 ```
 
-## [파일] \~/work/ch10/ex02/flask-service.yml (10.3.5)
+## [파일] [server1] \~/work/ch10/ex02/flask-service.yml (10.3.5)
 
 ```bash
 vim flask-service.yml
@@ -220,7 +220,7 @@ spec:
     targetPort: 80
 ```
 
-## [명령 9] 서비스 실행
+## [명령 9] [server1] 서비스 실행
 
 ```bash
 ls
@@ -228,7 +228,7 @@ kubectl apply -f flask-service.yml
 kubectl get all
 ```
 
-## [파일] \~/work/ch10/ex02/flask-ingress.yml (10.3.6)
+## [파일] [server1] \~/work/ch10/ex02/flask-ingress.yml (10.3.6)
 
 ```bash
 vim flask-ingress.yml
@@ -257,7 +257,7 @@ spec:
 
 - 경로가 `/test02`이고 `flask-service`로 보낸다. 나머지는 django 인그레스와 같다.
 
-## [명령 10] 인그레스 실행
+## [명령 10] [server1] 인그레스 실행
 
 ```bash
 ls
@@ -271,10 +271,10 @@ NAME            CLASS   HOSTS   ADDRESS    PORTS   AGE
 flask-ingress   nginx   *       10.0.2.6   80      19s
 ```
 
-## [단계 3] 브라우저 확인
+## [단계 3] [윈도우] 브라우저 확인
 - `127.0.0.1:2000/test02` → `hello world!`
 
-## [명령 11] 정리
+## [명령 11] [server1] 정리
 
 ```bash
 kubectl delete -f flask-ingress.yml

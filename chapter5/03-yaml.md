@@ -11,7 +11,7 @@
 
 ---
 
-## [명령 1] pyyaml 설치
+## [명령 1] [server1] pyyaml 설치
 
 ```bash
 pyenv activate py3_11_6
@@ -20,7 +20,7 @@ pip install pyyaml
 
 - `pyyaml`: 파이썬에서 YAML을 읽고 쓰는 라이브러리.
 
-## [명령 2] 설치 확인
+## [명령 2] [server1] 설치 확인
 
 ```bash
 python
@@ -35,7 +35,7 @@ quit()
 source deactivate
 ```
 
-## [명령 3] 실습 폴더 만들기
+## [명령 3] [server1] 실습 폴더 만들기
 
 ```bash
 cd work/
@@ -46,7 +46,7 @@ mkdir ex01
 cd ex01/
 ```
 
-## [파일] \~/work/ch05/ex01/yaml_practice.yml
+## [파일] [server1] \~/work/ch05/ex01/yaml_practice.yml
 
 ```bash
 vim yaml_practice.yml
@@ -67,7 +67,7 @@ spec:
 
 - 쿠버네티스 Pod 설정 모양을 흉내 낸 연습 파일이다.
 
-## [명령 4] 파이썬으로 읽어 보기
+## [명령 4] [server1] 파이썬으로 읽어 보기
 
 ```bash
 pyenv activate py3_11_6
@@ -97,7 +97,7 @@ quit()
 ```
 - `containers`는 `- `로 시작한 두 항목이 **리스트**가 되었고, 각 항목은 `name`·`image`를 가진 딕셔너리이다.
 
-## [명령 5] 가상 환경 끄기
+## [명령 5] [server1] 가상 환경 끄기
 
 ```bash
 source deactivate

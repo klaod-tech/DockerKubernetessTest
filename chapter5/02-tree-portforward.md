@@ -14,13 +14,13 @@
 
 ---
 
-## [명령 1] tree 설치
+## [명령 1] [server1] tree 설치
 
 ```bash
 sudo apt install tree
 ```
 
-## [명령 2] 확인
+## [명령 2] [server1] 확인
 
 ```bash
 tree ./
@@ -38,7 +38,7 @@ tree ./
 3 directories, 2 files
 ```
 
-## [단계 1] 포트 포워딩 추가 (VirtualBox)
+## [단계 1] [윈도우] 포트 포워딩 추가 (VirtualBox)
 - VirtualBox → **도구** → **네트워크** → **NAT Networks** → `NatNetwork` 선택 → **Port Forwarding** 탭 → 오른쪽 **+**를 두 번 눌러 두 줄 추가.
 
 | 이름 | 프로토콜 | 호스트 IP | 호스트 포트 | 게스트 IP | 게스트 포트 |

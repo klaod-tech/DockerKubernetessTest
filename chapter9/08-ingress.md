@@ -10,7 +10,7 @@
 
 ---
 
-## [명령 1] ex13 폴더
+## [명령 1] [server1] ex13 폴더
 
 ```bash
 cd ~/work/ch09/
@@ -20,7 +20,7 @@ ls
 cd ex13
 ```
 
-## [파일] \~/work/ch09/ex13/ingress01-deploy.yml
+## [파일] [server1] \~/work/ch09/ex13/ingress01-deploy.yml
 
 ```bash
 vim ingress01-deploy.yml
@@ -48,7 +48,7 @@ spec:
 
 - 파드 3개, 라벨 `web-deploy01`, 이미지 nginx:1.25.
 
-## [파일] \~/work/ch09/ex13/ingress01-service.yml
+## [파일] [server1] \~/work/ch09/ex13/ingress01-service.yml
 
 ```bash
 vim ingress01-service.yml
@@ -71,7 +71,7 @@ spec:
 
 - `selector`가 디플로이먼트 라벨(`web-deploy01`)과 같다. 밖에서는 인그레스로 들어오므로 ClusterIP면 충분하다.
 
-## [파일] \~/work/ch09/ex13/ingress01-ingress.yml
+## [파일] [server1] \~/work/ch09/ex13/ingress01-ingress.yml
 
 ```bash
 vim ingress01-ingress.yml
@@ -104,7 +104,7 @@ spec:
 - `backend.service`: 보낼 서비스 이름과 포트.
 - 참고: 하위 경로(`/test01/abc`)까지 넘기려면 `rewrite-target: /$2`, `path: /test01(/|$)(.*)`로 쓴다. 10장에서 이 방식을 쓴다.
 
-## [명령 2] 순서대로 실행
+## [명령 2] [server1] 순서대로 실행
 
 ```bash
 kubectl apply -f ingress01-deploy.yml
@@ -124,10 +124,10 @@ NAME             CLASS   HOSTS   ADDRESS    PORTS   AGE
 ingress-test01   nginx   *       10.0.2.6   80      72s
 ```
 
-## [단계 1] 브라우저 확인
+## [단계 1] [윈도우] 브라우저 확인
 - `127.0.0.1:2000/test01` → `Welcome to nginx!`
 
-## [명령 3] 정리
+## [명령 3] [server1] 정리
 
 ```bash
 kubectl delete -f ingress01-ingress.yml
@@ -138,7 +138,7 @@ kubectl get ingress
 
 ---
 
-## [명령 4] ex14 폴더 (서비스 2개)
+## [명령 4] [server1] ex14 폴더 (서비스 2개)
 
 ```bash
 cd ~/work/ch09/
@@ -149,7 +149,7 @@ cd ex14/
 ls
 ```
 
-## [파일] \~/work/ch09/ex14/ingress02-deploy.yml
+## [파일] [server1] \~/work/ch09/ex14/ingress02-deploy.yml
 
 ```bash
 vim ingress02-deploy.yml
@@ -177,7 +177,7 @@ spec:
 
 - 이름 `ingress-deploy-test02`, 라벨 `web-deploy02`만 01과 다르다.
 
-## [파일] \~/work/ch09/ex14/ingress02-service.yml
+## [파일] [server1] \~/work/ch09/ex14/ingress02-service.yml
 
 ```bash
 vim ingress02-service.yml
@@ -198,7 +198,7 @@ spec:
     targetPort: 80
 ```
 
-## [파일] \~/work/ch09/ex14/ingress02-ingress.yml
+## [파일] [server1] \~/work/ch09/ex14/ingress02-ingress.yml
 
 ```bash
 vim ingress02-ingress.yml
@@ -234,7 +234,7 @@ spec:
 
 - `paths`에 두 번째 경로 `/test02` → `ingress-service-test02`를 추가했다.
 
-## [명령 5] 실행
+## [명령 5] [server1] 실행
 
 ```bash
 kubectl apply -f ingress01-deploy.yml
@@ -254,10 +254,10 @@ NAME             CLASS   HOSTS   ADDRESS    PORTS   AGE
 ingress-test02   nginx   *       10.0.2.6   80      3m30s
 ```
 
-## [단계 2] 브라우저 확인
+## [단계 2] [윈도우] 브라우저 확인
 - `127.0.0.1:2000/test01`, `127.0.0.1:2000/test02` 둘 다 `Welcome to nginx!`
 
-## [명령 6] 정리
+## [명령 6] [server1] 정리
 
 ```bash
 kubectl delete -f ingress02-ingress.yml

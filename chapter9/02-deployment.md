@@ -10,7 +10,7 @@
 
 ---
 
-## [명령 1] 명령어로 디플로이먼트 만들기
+## [명령 1] [server1] 명령어로 디플로이먼트 만들기
 
 ```bash
 kubectl create deployment deploy-hello --image=hello-world
@@ -23,7 +23,7 @@ kubectl delete deployment deploy-hello
 
 - `deploy,rs,po`: deployment, replicaset, pod의 줄임말. 쉼표로 한 번에 본다.
 
-## [명령 2] 파드 3개짜리 nginx 디플로이먼트
+## [명령 2] [server1] 파드 3개짜리 nginx 디플로이먼트
 
 ```bash
 kubectl create deployment deploy-nginx --image=nginx --replicas=3
@@ -46,7 +46,7 @@ pod/deploy-nginx-7c5ddbdf54-tm7rv  0/1     ContainerCreating   0          2s
 
 ---
 
-## [명령 3] ex02 폴더
+## [명령 3] [server1] ex02 폴더
 
 ```bash
 cd ~/work/ch09
@@ -54,7 +54,7 @@ mkdir ex02
 cd ex02
 ```
 
-## [파일] \~/work/ch09/ex02/deploy-test01.yml
+## [파일] [server1] \~/work/ch09/ex02/deploy-test01.yml
 
 ```bash
 vim deploy-test01.yml
@@ -85,7 +85,7 @@ spec:
 - `selector.matchLabels`: 이 라벨이 붙은 파드를 관리 대상으로 삼는다.
 - `template`: 만들 파드의 설계도. 여기 `labels`가 위 `matchLabels`와 **같아야** 한다.
 
-## [명령 4] 실행과 삭제
+## [명령 4] [server1] 실행과 삭제
 
 ```bash
 kubectl apply -f deploy-test01.yml
@@ -95,7 +95,7 @@ kubectl delete -f deploy-test01.yml
 
 ---
 
-## [명령 5] ex03 폴더 (스케일)
+## [명령 5] [server1] ex03 폴더 (스케일)
 
 ```bash
 cd ~/work/ch09
@@ -103,7 +103,7 @@ cp -r ex02 ex03
 cd ex03
 ```
 
-## [파일] \~/work/ch09/ex03/deploy-test02.yml
+## [파일] [server1] \~/work/ch09/ex03/deploy-test02.yml
 
 ```bash
 vim deploy-test02.yml
@@ -131,7 +131,7 @@ spec:
 
 - deploy-test01과 같고 `replicas`만 **5**이다. 이름(`deploy-test01`)이 같아서 같은 디플로이먼트를 고친 것으로 처리된다.
 
-## [명령 6] 3개 → 5개로 늘리기
+## [명령 6] [server1] 3개 → 5개로 늘리기
 
 ```bash
 kubectl apply -f deploy-test01.yml
@@ -151,7 +151,7 @@ deploy-test01-6bd9d8bb8b-4k2zt   1/1     Running   0          1m
 
 ---
 
-## [명령 7] ex04 폴더 (롤아웃)
+## [명령 7] [server1] ex04 폴더 (롤아웃)
 
 ```bash
 cd ~/work/ch09
@@ -159,7 +159,7 @@ mkdir ex04
 cd ex04
 ```
 
-## [파일] \~/work/ch09/ex04/deploy-test03.yml
+## [파일] [server1] \~/work/ch09/ex04/deploy-test03.yml
 
 ```bash
 vim deploy-test03.yml
@@ -185,7 +185,7 @@ spec:
         image: nginx:1.24
 ```
 
-## [파일] \~/work/ch09/ex04/deploy-test04.yml
+## [파일] [server1] \~/work/ch09/ex04/deploy-test04.yml
 
 ```bash
 cp deploy-test03.yml deploy-test04.yml
@@ -214,7 +214,7 @@ spec:
 
 - 두 파일은 이미지 버전(1.24 / 1.25)만 다르다.
 
-## [명령 8] 버전 바꾸기와 되돌리기
+## [명령 8] [server1] 버전 바꾸기와 되돌리기
 
 ```bash
 diff deploy-test03.yml deploy-test04.yml

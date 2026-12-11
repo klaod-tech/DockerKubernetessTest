@@ -10,15 +10,15 @@
 
 ---
 
-## [단계 1] PuTTY 설치
+## [단계 1] [윈도우] PuTTY 설치
 - PuTTY 공식 사이트에서 `putty-64bit-0.78-installer.msi`를 받아 실행 → 기본값으로 설치.
 
-## [단계 2] 접속
+## [단계 2] [윈도우] 접속
 - 가상머신(`ubuntu-server01`)이 켜져 있는지 확인한다.
 - PuTTY 실행 → Host Name (or IP address): `127.0.0.1`, Port: `22`, Connection type: SSH → **Open**.
 - 처음 접속하면 보안 경고(Security Alert)가 나온다 → **Accept**.
 
-## [단계 3] 로그인
+## [단계 3] [윈도우] 로그인
 - `login as:` → `eevee`, `password:` → `1234`.
 
 **▼ 출력값 (일부)**
@@ -26,7 +26,7 @@
 eevee@myserver01:~$
 ```
 
-## [단계 4] 글꼴 바꾸고 세션 저장 (선택)
+## [단계 4] [윈도우] 글꼴 바꾸고 세션 저장 (선택)
 - PuTTY를 닫았다가 다시 실행 → Host Name에 `127.0.0.1` 입력.
 - 왼쪽 **Window → Appearance** → Font settings의 **Change...** 에서 글꼴·크기 변경 → 확인.
 - 왼쪽 맨 위 **Session**으로 돌아가 **Saved Sessions** 칸에 `ubuntu-server01` 입력 → **Save**.

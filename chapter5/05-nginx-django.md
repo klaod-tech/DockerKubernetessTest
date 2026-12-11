@@ -11,7 +11,7 @@
 
 ---
 
-## [명령 1] ex04 만들기 (Nginx만 먼저)
+## [명령 1] [server1] ex04 만들기 (Nginx만 먼저)
 
 ```bash
 cd work/ch05/
@@ -21,7 +21,7 @@ ls
 cd ex04
 ```
 
-## [파일] \~/work/ch05/ex04/Dockerfile
+## [파일] [server1] \~/work/ch05/ex04/Dockerfile
 
 ```bash
 vim Dockerfile
@@ -35,7 +35,7 @@ CMD ["nginx", "-g", "daemon off;"]
 - `CMD [...]`: 대괄호 형식은 각 낱말을 따로 넘겨서 특수 문자(`-`, `;`)가 섞여도 정확하다.
 - `daemon off;`: Nginx를 앞(포그라운드)에서 돌린다. 뒤로 숨으면 컨테이너는 할 일이 끝난 줄 알고 꺼진다.
 
-## [명령 2] 빌드하고 실행
+## [명령 2] [server1] 빌드하고 실행
 
 ```bash
 docker image build . -t mynginx01
@@ -46,7 +46,7 @@ docker container ls
 
 - 브라우저 `127.0.0.1:80` → **Welcome to nginx!** 화면이 나오면 된다.
 
-## [명령 3] Nginx 설정 파일 보기
+## [명령 3] [server1] Nginx 설정 파일 보기
 
 ```bash
 docker container exec -it {mynginx01 컨테이너 ID} /bin/bash
@@ -58,7 +58,7 @@ exit
 
 - `/etc/nginx/conf.d/default.conf`: Nginx가 어느 포트로 받고 어디로 보낼지 정하는 파일이다. 뒤에서 이 파일을 우리 것으로 바꾼다.
 
-## [명령 4] 컨테이너 정리
+## [명령 4] [server1] 컨테이너 정리
 
 ```bash
 docker container stop {mynginx01 컨테이너 ID} {myweb01 컨테이너 ID}
@@ -66,7 +66,7 @@ docker container stop {mynginx01 컨테이너 ID} {myweb01 컨테이너 ID}
 
 - 04의 django 컨테이너와 방금 Nginx 컨테이너를 함께 멈춘다. ID를 띄어 쓰면 여러 개를 한 번에 멈출 수 있다.
 
-## [명령 5] ex05 만들기 (ex03 + ex04 복사)
+## [명령 5] [server1] ex05 만들기 (ex03 + ex04 복사)
 
 ```bash
 cd ~/work/ch05/
@@ -90,7 +90,7 @@ ls
 | `ex05/myDjango02` | `Dockerfile`, `myapp/`, `requirements.txt` |
 | `ex05/myNginx02` | `Dockerfile`, `default.conf` |
 
-## [파일] \~/work/ch05/ex05/myDjango02/requirements.txt
+## [파일] [server1] \~/work/ch05/ex05/myDjango02/requirements.txt
 
 ```bash
 cd myDjango02
@@ -103,7 +103,7 @@ django==4.2.7
 gunicorn==20.1.0
 ```
 
-## [파일] \~/work/ch05/ex05/myDjango02/Dockerfile
+## [파일] [server1] \~/work/ch05/ex05/myDjango02/Dockerfile
 
 ```bash
 vim Dockerfile
@@ -127,14 +127,14 @@ EXPOSE 8000
 
 - 04와 달라진 곳은 `CMD` 한 줄이다. `myapp.wsgi:application`: django 프로젝트 `myapp`의 `wsgi.py` 안 `application`을 gunicorn으로 띄운다.
 
-## [명령 6] django 이미지 빌드
+## [명령 6] [server1] django 이미지 빌드
 
 ```bash
 docker image build . -t myweb02
 docker image ls
 ```
 
-## [파일] \~/work/ch05/ex05/myNginx02/default.conf
+## [파일] [server1] \~/work/ch05/ex05/myNginx02/default.conf
 
 ```bash
 cd ~/work/ch05/ex05/
@@ -162,7 +162,7 @@ server{
 - `upstream myweb`: 요청을 넘길 곳에 `myweb`이라는 이름을 붙인다. 실제 주소는 **djangotest 컨테이너의 8000번**.
 - `listen 80`: 80번으로 받는다. `location /`: 모든 주소 요청을 `myweb`으로 넘긴다.
 
-## [파일] \~/work/ch05/ex05/myNginx02/Dockerfile
+## [파일] [server1] \~/work/ch05/ex05/myNginx02/Dockerfile
 
 ```bash
 vim Dockerfile
@@ -177,14 +177,14 @@ CMD ["nginx", "-g", "daemon off;"]
 
 - 기본 `default.conf`를 지우고 우리 `default.conf`를 넣는다(가운데 두 줄 추가).
 
-## [명령 7] Nginx 이미지 빌드
+## [명령 7] [server1] Nginx 이미지 빌드
 
 ```bash
 docker image build . -t mynginx02
 docker image ls
 ```
 
-## [명령 8] 네트워크 만들기
+## [명령 8] [server1] 네트워크 만들기
 
 ```bash
 docker network ls
@@ -194,7 +194,7 @@ docker network ls
 
 - 목록에 `mynetwork02 (bridge)`가 생긴다.
 
-## [명령 9] 컨테이너 2개 실행 (django 먼저)
+## [명령 9] [server1] 컨테이너 2개 실행 (django 먼저)
 
 ```bash
 docker container run -d --name djangotest --network mynetwork02 myweb02
@@ -205,10 +205,10 @@ docker container ls
 - `--name djangotest`: 이 이름이 `default.conf`의 `server djangotest:8000`과 **같아야** 한다.
 - django 컨테이너는 `-p`가 없다. 바깥에서는 Nginx(80)로만 들어온다.
 
-## [단계 1] 브라우저 확인
+## [단계 1] [윈도우] 브라우저 확인
 - `127.0.0.1:80` → django 로켓 화면이 나오면 Nginx를 거쳐 django까지 연결된 것이다.
 
-## [명령 10] 정리
+## [명령 10] [server1] 정리
 
 ```bash
 docker container stop {nginxtest ID} {djangotest ID}

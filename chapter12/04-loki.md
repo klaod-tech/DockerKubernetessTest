@@ -11,7 +11,7 @@
 
 ---
 
-## [명령 1] 폴더 만들기 (12.4.2)
+## [명령 1] [server1] 폴더 만들기 (12.4.2)
 
 ```bash
 cd work/app/
@@ -21,7 +21,7 @@ ls
 cd loki/
 ```
 
-## [명령 2] 저장소 추가와 검색
+## [명령 2] [server1] 저장소 추가와 검색
 
 ```bash
 helm repo add grafana https://grafana.github.io/helm-charts
@@ -39,7 +39,7 @@ grafana/promtail       6.15.3          2.9.2         Promtail is an agent which 
 
 - `grafana/loki-stack`을 쓴다.
 
-## [명령 3] 차트 내려받기
+## [명령 3] [server1] 차트 내려받기
 
 ```bash
 helm pull grafana/loki-stack --version 2.9.11  # ★ 변경 (책: helm pull grafana/loki-stack)
@@ -56,13 +56,13 @@ ls
 
 - `--version 2.9.11`: 책과 같은 차트 버전을 받는다. 빼면 최신 차트가 받아져 파일·폴더 이름과 설정 줄 번호가 책과 달라진다.
 
-## [명령 4] 설정 확인
+## [명령 4] [server1] 설정 확인
 
 ```bash
 vim my-values.yaml
 ```
 
-## [파일] \~/work/app/loki/loki-stack-2.9.11/my-values.yaml (확인만, 요약)
+## [파일] [server1] \~/work/app/loki/loki-stack-2.9.11/my-values.yaml (확인만, 요약)
 
 ```yaml
 test_pod:
@@ -85,7 +85,7 @@ logstash:
 
 - loki와 promtail만 `true`이고 나머지는 `false`인지 확인만 한다. 수정하지 않고 `:q`로 나온다.
 
-## [명령 5] 네임스페이스와 설치
+## [명령 5] [server1] 네임스페이스와 설치
 
 ```bash
 kubectl create namespace myloki
@@ -102,7 +102,7 @@ NOTES:
 The Loki stack has been deployed to your cluster. Loki can now be added as a datasource in Grafana.
 ```
 
-## [명령 6] 설치 확인
+## [명령 6] [server1] 설치 확인
 
 ```bash
 kubectl get all --namespace myloki
@@ -112,7 +112,7 @@ kubectl get all --namespace myloki
 
 ---
 
-## [명령 7] 로그를 만들 Flask 서비스 띄우기 (12.4.3)
+## [명령 7] [server1] 로그를 만들 Flask 서비스 띄우기 (12.4.3)
 
 ```bash
 cd work/ch10/ex02/
@@ -124,16 +124,16 @@ kubectl get all
 kubectl get ingress
 ```
 
-## [단계 1] 접속 확인
+## [단계 1] [윈도우] 접속 확인
 - 브라우저 `127.0.0.1:2000/test02` → `hello world!`. 접속할 때마다 Flask 파드에 로그가 남는다.
 
 ---
 
-## [단계 2] 로키 데이터 소스 추가 (12.4.4)
+## [단계 2] [윈도우] 로키 데이터 소스 추가 (12.4.4)
 - 그라파나(`127.0.0.1:2002`) 메뉴 → **Connections** → **Add new connection**.
 - 검색창에 `loki` → **Loki** → **Create a Loki data source**.
 
-## [명령 8] 로키 서비스 이름 확인
+## [명령 8] [server1] 로키 서비스 이름 확인
 
 ```bash
 kubectl get svc --namespace myloki
@@ -146,7 +146,7 @@ loki-stack-1700109387            ClusterIP   10.100.223.132   <none>        3100
 loki-stack-1700109387-headless   ClusterIP   None             <none>        3100/TCP
 ```
 
-## [단계 3] 데이터 소스 정보 입력
+## [단계 3] [윈도우] 데이터 소스 정보 입력
 | 항목 | 입력 |
 |---|---|
 | Name | `Loki` |
@@ -155,11 +155,11 @@ loki-stack-1700109387-headless   ClusterIP   None             <none>        3100
 - URL 형식은 `http://서비스이름.네임스페이스:3100`. 책은 `http://loki-stack-1700109387.myloki:3100`.
 - 맨 아래 **Save & test** → `Data source successfully connected.`
 
-## [단계 4] 로그 보기
+## [단계 4] [윈도우] 로그 보기
 - 메뉴 → **Explore** → 위쪽 데이터 소스에서 **Loki** 선택.
 - 오른쪽 위 **Code** 선택 → 입력창에 `{pod="{Flask 파드 이름}"}` → **Run query**.
 
-## [명령 9] 파드 이름 확인
+## [명령 9] [server1] 파드 이름 확인
 
 ```bash
 kubectl get pod
@@ -173,7 +173,7 @@ deploy-flask-86f477d958-cg8zj  2/2     Running   0          16m
 
 - 예: `{pod="deploy-flask-86f477d958-cg8zj"}` → gunicorn 시작 로그 등이 시간 순서로 보인다.
 
-## [명령 10] 정리
+## [명령 10] [server1] 정리
 
 ```bash
 kubectl delete -f flask-ingress.yml

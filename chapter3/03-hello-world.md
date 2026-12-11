@@ -9,7 +9,7 @@
 
 ---
 
-## [명령 1] 버전 확인
+## [명령 1] [server1] 버전 확인
 
 ```bash
 docker version
@@ -29,7 +29,7 @@ Server: Docker Engine - Community
 ```
 - 버전 숫자는 설치한 날짜에 따라 다르다.
 
-## [명령 2] hello-world 실행
+## [명령 2] [server1] hello-world 실행
 
 ```bash
 docker run hello-world

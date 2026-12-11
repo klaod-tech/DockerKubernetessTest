@@ -9,7 +9,7 @@
 
 ---
 
-## [명령 1] 폴더 만들기
+## [명령 1] [server1] 폴더 만들기
 
 ```bash
 cd work/app/
@@ -19,7 +19,7 @@ ls
 cd metric-server/
 ```
 
-## [명령 2] 저장소 추가와 검색
+## [명령 2] [server1] 저장소 추가와 검색
 
 ```bash
 helm repo add metrics-server https://kubernetes-sigs.github.io/metrics-server/
@@ -36,7 +36,7 @@ metrics-server/metrics-server   3.11.0          0.6.4         Metrics Server is 
 
 - `metrics-server/metrics-server`를 쓴다.
 
-## [명령 3] 차트 내려받기
+## [명령 3] [server1] 차트 내려받기
 
 ```bash
 helm pull metrics-server/metrics-server --version 3.11.0  # ★ 변경 (책: helm pull metrics-server/metrics-server)
@@ -52,13 +52,13 @@ ls
 
 - `--version 3.11.0`: 책과 같은 차트 버전을 받는다. 빼면 최신 차트가 받아져 파일·폴더 이름과 설정 줄 번호가 책과 달라진다.
 
-## [명령 4] 설정 수정
+## [명령 4] [server1] 설정 수정
 
 ```bash
 vim my-values.yaml
 ```
 
-## [파일] \~/work/app/metric-server/metrics-server-3.11.0/my-values.yaml (defaultArgs 부분)
+## [파일] [server1] \~/work/app/metric-server/metrics-server-3.11.0/my-values.yaml (defaultArgs 부분)
 
 ```yaml
 defaultArgs:
@@ -75,7 +75,7 @@ defaultArgs:
 - `--kubelet-preferred-address-types=InternalIP`: 노드에 접속할 때 내부 IP(10.0.2.x)를 쓴다.
 - 들여쓰기는 위 네 줄과 **똑같이** 스페이스 2칸 + `- `로 맞춘다.
 
-## [명령 5] 설치 전 kube-system 확인
+## [명령 5] [server1] 설치 전 kube-system 확인
 
 ```bash
 kubectl get all --namespace kube-system
@@ -83,7 +83,7 @@ kubectl get all --namespace kube-system
 
 - 아직 `metrics-server` 관련 오브젝트가 없다.
 
-## [명령 6] 설치
+## [명령 6] [server1] 설치
 
 ```bash
 helm install --namespace kube-system --generate-name metrics-server/metrics-server --version 3.11.0 -f my-values.yaml  # ★ 변경 (책: helm install --namespace kube-system --generate-name metrics-server/metrics-server -f my-values.yaml)
@@ -99,7 +99,7 @@ STATUS: deployed
 pod/metrics-server-1700056961-688cf564cd-bsjw9   1/1   Running   0   51s
 ```
 
-## [명령 7] 사용량 확인 (12.1.2)
+## [명령 7] [server1] 사용량 확인 (12.1.2)
 
 ```bash
 kubectl top nodes

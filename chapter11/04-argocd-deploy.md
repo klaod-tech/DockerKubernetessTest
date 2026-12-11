@@ -10,10 +10,10 @@
 
 ---
 
-## [단계 1] 저장소 만들기
+## [단계 1] [윈도우] 저장소 만들기
 - 깃허브 → **New repository** → 이름 `argocd-practice`, **Public** → **Create repository**.
 
-## [명령 1] ex02 폴더
+## [명령 1] [server1] ex02 폴더
 
 ```bash
 cd work/ch11/
@@ -23,7 +23,7 @@ ls
 cd ex02
 ```
 
-## [파일] \~/work/ch11/ex02/deployment.yml
+## [파일] [server1] \~/work/ch11/ex02/deployment.yml
 
 ```bash
 vim deployment.yml
@@ -51,7 +51,7 @@ spec:
 
 - 9장과 같은 nginx 디플로이먼트(파드 3개, nginx:1.24).
 
-## [파일] \~/work/ch11/ex02/service.yml
+## [파일] [server1] \~/work/ch11/ex02/service.yml
 
 ```bash
 vim service.yml
@@ -73,7 +73,7 @@ spec:
 
 - 책 화면의 프롬프트는 `~/work/ch11/argocd$`로 찍혀 있지만 ex02 폴더에 만든다.
 
-## [명령 2] 깃 저장소로 만들고 올리기
+## [명령 2] [server1] 깃 저장소로 만들고 올리기
 
 ```bash
 ls
@@ -90,12 +90,12 @@ git push -u origin main
 - push 때 Password에는 02에서 만든 개인 액세스 토큰을 넣는다.
 - `push -u origin main`: main 브랜치를 올리고, 다음부터는 `git push`만 쳐도 되게 연결해 둔다.
 
-## [단계 2] 업로드 확인
+## [단계 2] [윈도우] 업로드 확인
 - 깃허브 `argocd-practice` 저장소에 `deployment.yml`, `service.yml`이 보이면 된다.
 
 ---
 
-## [단계 3] ArgoCD에 저장소 연결
+## [단계 3] [윈도우] ArgoCD에 저장소 연결
 - ArgoCD 왼쪽 메뉴 **Settings** → **Repositories** → **CONNECT REPO**.
 
 | 항목 | 입력·선택 |
@@ -107,7 +107,7 @@ git push -u origin main
 
 - 위쪽 **CONNECT** 클릭 → 목록의 CONNECTION STATUS가 **Successful**이면 된다.
 
-## [단계 4] 애플리케이션 만들기
+## [단계 4] [윈도우] 애플리케이션 만들기
 - 왼쪽 **Applications** → **NEW APP**.
 
 | 항목 | 입력·선택 |
@@ -124,11 +124,11 @@ git push -u origin main
 
 - 위쪽 **CREATE** 클릭. 처음엔 `Missing`, `OutOfSync`이다.
 
-## [단계 5] 동기화
+## [단계 5] [윈도우] 동기화
 - 애플리케이션 카드의 **SYNC** → 오른쪽 창의 **SYNCHRONIZE**.
 - 카드가 `Healthy`, `Synced`가 되면 배포 완료.
 
-## [명령 3] 터미널에서 확인
+## [명령 3] [server1] 터미널에서 확인
 
 ```bash
 kubectl get namespace
@@ -145,15 +145,15 @@ deployment.apps/deploy-test01   3/3   3   3   102s
 
 ---
 
-## [단계 6] 화면에서 파드 개수 바꾸기
+## [단계 6] [윈도우] 화면에서 파드 개수 바꾸기
 - 애플리케이션 카드 클릭 → 트리에서 `deploy-test01`(deploy) 클릭 → **LIVE MANIFEST** → **EDIT**.
 - `spec.replicas: 3`을 `1`로 고치고 **SAVE**.
 - 파드가 1개로 줄고, 저장소(3개)와 달라져서 상태가 `OutOfSync`로 바뀐다.
 
-## [단계 7] 애플리케이션 삭제
+## [단계 7] [윈도우] 애플리케이션 삭제
 - 애플리케이션 카드의 **DELETE** → 확인 칸에 앱 이름 `nginx-test02` 입력 → **OK**.
 
-## [명령 4] 정리
+## [명령 4] [server1] 정리
 
 ```bash
 kubectl get all --namespace nginx-argocd-test02

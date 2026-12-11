@@ -15,7 +15,7 @@
 
 ---
 
-## [명령 1] 파일 만들어 편집하기
+## [명령 1] [server1] 파일 만들어 편집하기
 
 ```bash
 vim example.txt
@@ -23,13 +23,13 @@ vim example.txt
 
 - `vim example.txt`: `example.txt`를 연다(없으면 새로 만든다). 처음에는 NORMAL 모드이다.
 
-## [단계 1] 입력하고 저장
+## [단계 1] [server1] 입력하고 저장
 - `i`를 눌러 INSERT 모드로 바꾼다(왼쪽 아래 `-- INSERT --` 표시).
 - 아무 내용이나 입력한다(예: `hello docker`).
 - `ESC`로 NORMAL 모드 → `:`(Shift + ;) → `wq` → Enter. 저장하고 나온다.
 - 꼬였으면 `ESC` → `:q!` → Enter로 저장하지 않고 나온 뒤 다시 한다.
 
-## [명령 2] 파일을 work 폴더로 옮기기
+## [명령 2] [server1] 파일을 work 폴더로 옮기기
 
 ```bash
 mv example.txt work
@@ -37,7 +37,7 @@ mv example.txt work
 
 - `mv 파일 폴더`: 파일을 폴더 안으로 옮긴다. 이름을 바꿀 때도 `mv`를 쓴다.
 
-## [명령 3] 폴더로 이동해서 확인
+## [명령 3] [server1] 폴더로 이동해서 확인
 
 ```bash
 cd work/
@@ -52,7 +52,7 @@ ls
 example.txt
 ```
 
-## [명령 4] 파일 지우기
+## [명령 4] [server1] 파일 지우기
 
 ```bash
 rm example.txt

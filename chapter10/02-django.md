@@ -11,7 +11,7 @@
 
 ---
 
-## [명령 1] ex01 폴더 만들기 (10.2.1)
+## [명령 1] [server1] ex01 폴더 만들기 (10.2.1)
 
 ```bash
 cd work/
@@ -30,7 +30,7 @@ pwd
 /home/eevee/work/ch10/ex01
 ```
 
-## [명령 2] 5장 폴더 복사
+## [명령 2] [server1] 5장 폴더 복사
 
 ```bash
 cd
@@ -54,7 +54,7 @@ myDjango04  myNginx04d
 
 ---
 
-## [명령 3] settings.py 수정 (10.2.2)
+## [명령 3] [server1] settings.py 수정 (10.2.2)
 
 ```bash
 ls
@@ -63,7 +63,7 @@ ls
 vim settings.py
 ```
 
-## [파일] \~/work/ch10/ex01/myDjango04/myapp/myapp/settings.py (DATABASES 부분)
+## [파일] [server1] \~/work/ch10/ex01/myDjango04/myapp/myapp/settings.py (DATABASES 부분)
 
 ```python
 DATABASES = {
@@ -81,7 +81,7 @@ DATABASES = {
 - `HOST`: 5장의 `172.17.0.1`(도커 브리지)을 **myserver01 IP `10.0.2.4`** 로 바꾼다.
 - `PORT`: PostgreSQL 기본 포트 5432.
 
-## [명령 4] django 이미지 빌드
+## [명령 4] [server1] django 이미지 빌드
 
 ```bash
 cd ../..
@@ -96,11 +96,11 @@ REPOSITORY      TAG   IMAGE ID       CREATED          SIZE
 mydjango_ch10   0.2   c2ebb64769b6   20 seconds ago   1.08GB
 ```
 
-## [단계 1] 도커 허브 저장소 만들기
+## [단계 1] [윈도우] 도커 허브 저장소 만들기
 - `hub.docker.com` → **Create a Repository**.
 - Repository Name: `mydjango_ch10`, Visibility: **Public** → **Create**.
 
-## [명령 5] 도커 허브 로그인
+## [명령 5] [server1] 도커 허브 로그인
 
 ```bash
 docker login
@@ -114,7 +114,7 @@ docker login
 Login Succeeded
 ```
 
-## [명령 6] 태그 붙여 올리기
+## [명령 6] [server1] 태그 붙여 올리기
 
 ```bash
 docker tag mydjango_ch10:0.2 {도커 허브 ID}/mydjango_ch10:0.2
@@ -131,12 +131,12 @@ The push refers to repository [docker.io/{도커 허브 ID}/mydjango_ch10]
 0.2: digest: sha256:f313a80d... size: 3051
 ```
 
-## [단계 2] 업로드 확인
+## [단계 2] [윈도우] 업로드 확인
 - 도커 허브의 `mydjango_ch10` 저장소 → Tags에 `0.2`가 보이면 성공.
 
 ---
 
-## [명령 7] Nginx 설정 수정 (10.2.3)
+## [명령 7] [server1] Nginx 설정 수정 (10.2.3)
 
 ```bash
 cd ~/work/ch10/ex01/
@@ -146,7 +146,7 @@ ls
 vim default.conf
 ```
 
-## [파일] \~/work/ch10/ex01/myNginx04d/default.conf
+## [파일] [server1] \~/work/ch10/ex01/myNginx04d/default.conf
 
 ```nginx
 server{
@@ -162,14 +162,14 @@ server{
 - 5장의 `upstream myweb { server djangotest:8000; }` 블록을 지운다.
 - `proxy_pass`를 `http://127.0.0.1:8000`(같은 파드의 django)으로 바꾼다.
 
-## [명령 8] Nginx 이미지 빌드와 업로드
+## [명령 8] [server1] Nginx 이미지 빌드와 업로드
 
 ```bash
 docker image build . -t mynginxd_ch10:0.3
 docker image ls
 ```
 
-## [단계 3] 도커 허브 저장소 만들기
+## [단계 3] [윈도우] 도커 허브 저장소 만들기
 - Repository Name: `mynginxd_ch10`, **Public** → **Create**.
 
 ```bash
@@ -186,7 +186,7 @@ mydjango_ch10   0.2   c2ebb64769b6   20 minutes ago   1.08GB
 
 ---
 
-## [명령 9] 디플로이먼트 파일 (10.2.4)
+## [명령 9] [server1] 디플로이먼트 파일 (10.2.4)
 
 ```bash
 cd ~/work/ch10/ex01/
@@ -194,7 +194,7 @@ ls
 vim django-deploy.yml
 ```
 
-## [파일] \~/work/ch10/ex01/django-deploy.yml
+## [파일] [server1] \~/work/ch10/ex01/django-deploy.yml
 
 ```yaml
 apiVersion: apps/v1
@@ -226,7 +226,7 @@ spec:
 - `containers`에 두 개를 넣는다: `nginx-d`(80번), `django-web`(8000번).
 - `image`의 `eeveek8s`는 **내 도커 허브 ID**로 바꿔 쓴다(책 저자의 공개 이미지를 그대로 써도 동작은 한다).
 
-## [명령 10] 디플로이먼트 실행
+## [명령 10] [server1] 디플로이먼트 실행
 
 ```bash
 kubectl apply -f django-deploy.yml
@@ -243,7 +243,7 @@ deploy-django-6dfd744bc7-dj24c  2/2     Running   0          104s
 
 ---
 
-## [파일] \~/work/ch10/ex01/django-service.yml (10.2.5)
+## [파일] [server1] \~/work/ch10/ex01/django-service.yml (10.2.5)
 
 ```bash
 vim django-service.yml
@@ -266,7 +266,7 @@ spec:
 
 - `selector: web-deploy`로 django 파드를 고른다. 파드 안 nginx-d(80)로 보낸다.
 
-## [명령 11] 서비스 실행
+## [명령 11] [server1] 서비스 실행
 
 ```bash
 kubectl apply -f django-service.yml
@@ -275,7 +275,7 @@ kubectl get pod,svc
 
 ---
 
-## [파일] \~/work/ch10/ex01/django-ingress.yml (10.2.6)
+## [파일] [server1] \~/work/ch10/ex01/django-ingress.yml (10.2.6)
 
 ```bash
 vim django-ingress.yml
@@ -305,7 +305,7 @@ spec:
 - `path: /test01(/|$)(.*)`: `/test01`, `/test01/`, `/test01/abc` 모두 잡는다. 괄호는 정규식 그룹이다.
 - `rewrite-target: /$2`: 두 번째 그룹(`(.*)`, 즉 `/test01` 뒤의 나머지)만 django에 넘긴다. `/test01/admin` → `/admin`.
 
-## [명령 12] 인그레스 실행
+## [명령 12] [server1] 인그레스 실행
 
 ```bash
 kubectl apply -f django-ingress.yml
@@ -318,12 +318,12 @@ NAME                                       CLASS   HOSTS   ADDRESS   PORTS   AGE
 ingress.networking.k8s.io/django-ingress   nginx   *                 80      21s
 ```
 
-## [단계 4] 브라우저 확인
+## [단계 4] [윈도우] 브라우저 확인
 - `127.0.0.1:2000/test01` → django 로켓 화면(`The install worked successfully!`).
 
 ---
 
-## [명령 13] 파드 안 확인 (nginx-d)
+## [명령 13] [server1] 파드 안 확인 (nginx-d)
 
 ```bash
 kubectl exec -it pod/{deploy-django 파드 이름} -- /bin/bash
@@ -335,7 +335,7 @@ exit
 
 - `-c` 없이 들어가면 첫 번째 컨테이너(`nginx-d`)로 들어간다(`Defaulted container "nginx-d"` 문구).
 
-## [명령 14] 파드 안 확인 (django-web)
+## [명령 14] [server1] 파드 안 확인 (django-web)
 
 ```bash
 kubectl exec -it pod/{deploy-django 파드 이름} -c django-web -- /bin/bash
@@ -355,7 +355,7 @@ root@deploy-django-6dfd744bc7-dj24c:/usr/src/app/myapp# python manage.py inspect
 from django.db import models
 ```
 
-## [명령 15] 정리
+## [명령 15] [server1] 정리
 
 ```bash
 kubectl delete -f django-ingress.yml

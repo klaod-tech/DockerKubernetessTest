@@ -10,7 +10,7 @@
 
 ---
 
-## [명령 1] ex15 폴더
+## [명령 1] [server1] ex15 폴더
 
 ```bash
 cd ~/work/ch09/
@@ -19,7 +19,7 @@ mkdir ex15
 cd ex15/
 ```
 
-## [파일] \~/work/ch09/ex15/job-cronjob01.yml
+## [파일] [server1] \~/work/ch09/ex15/job-cronjob01.yml
 
 ```bash
 vim job-cronjob01.yml
@@ -46,7 +46,7 @@ spec:
 - `restartPolicy: Never`: 끝나면 다시 띄우지 않는다(잡은 `Never`나 `OnFailure`만 쓸 수 있다).
 - `backoffLimit: 3`: 실패하면 최대 3번 다시 시도한다.
 
-## [명령 2] 실행과 확인
+## [명령 2] [server1] 실행과 확인
 
 ```bash
 kubectl apply -f job-cronjob01.yml
@@ -65,7 +65,7 @@ job-test01-9tgtg   0/1     Completed   0          115s
 Hello, Kubernetes!
 ```
 
-## [명령 3] 정리
+## [명령 3] [server1] 정리
 
 ```bash
 kubectl delete -f job-cronjob01.yml
@@ -75,7 +75,7 @@ kubectl get job
 
 ---
 
-## [파일] \~/work/ch09/ex15/job-cronjob02.yml
+## [파일] [server1] \~/work/ch09/ex15/job-cronjob02.yml
 
 ```bash
 vim job-cronjob02.yml
@@ -106,7 +106,7 @@ spec:
 - `jobTemplate`: 매번 만들 잡의 설계도. 그 안의 `template`이 파드 설계도다.
 - `command`를 `/bin/sh -c "echo ..."` 형태로 셸을 거쳐 실행한다.
 
-## [명령 4] 실행
+## [명령 4] [server1] 실행
 
 ```bash
 kubectl apply -f job-cronjob02.yml
@@ -116,7 +116,7 @@ kubectl describe cronjob cronjob-test02
 
 - 처음에는 `Events: <none>`이다. 2분쯤 기다렸다가 [명령 5]를 한다.
 
-## [명령 5] 2분 뒤 다시 확인
+## [명령 5] [server1] 2분 뒤 다시 확인
 
 ```bash
 kubectl get cronjob
@@ -136,7 +136,7 @@ cronjob-test02-28331504-mbcxn   0/1     Completed   0          25s
 Hello Kubernetes!
 ```
 
-## [명령 6] 정리
+## [명령 6] [server1] 정리
 
 ```bash
 kubectl delete -f job-cronjob02.yml

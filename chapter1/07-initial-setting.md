@@ -8,7 +8,7 @@
 
 ---
 
-## [명령 1] 작업 폴더 만들기
+## [명령 1] [server1] 작업 폴더 만들기
 
 ```bash
 mkdir work
@@ -16,7 +16,7 @@ mkdir work
 
 - `mkdir work`: 지금 위치(홈 폴더 `~`)에 `work` 폴더를 만든다.
 
-## [명령 2] 확인
+## [명령 2] [server1] 확인
 
 ```bash
 ls

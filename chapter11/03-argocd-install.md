@@ -10,7 +10,7 @@
 
 ---
 
-## [명령 1] 저장소 추가와 검색
+## [명령 1] [server1] 저장소 추가와 검색
 
 ```bash
 helm repo add argo https://argoproj.github.io/argo-helm
@@ -24,7 +24,7 @@ NAME            CHART VERSION   APP VERSION   DESCRIPTION
 argo/argo-cd    5.51.1          v2.9.0        A Helm chart for Argo CD, a declarative, GitOps...
 ```
 
-## [명령 2] 폴더 만들기
+## [명령 2] [server1] 폴더 만들기
 
 ```bash
 cd work/
@@ -35,7 +35,7 @@ mkdir argocd
 cd argocd/
 ```
 
-## [명령 3] 차트 내려받기
+## [명령 3] [server1] 차트 내려받기
 
 ```bash
 helm pull argo/argo-cd --version 5.51.1  # ★ 변경 (책: helm pull argo/argo-cd)
@@ -52,7 +52,7 @@ ls
 
 - `--version 5.51.1`: 책과 같은 차트 버전을 받는다. 빼면 최신 차트가 받아져 파일·폴더 이름과 설정 줄 번호가 책과 달라진다.
 
-## [명령 4] 네임스페이스와 설치
+## [명령 4] [server1] 네임스페이스와 설치
 
 ```bash
 kubectl create namespace myargocd
@@ -71,7 +71,7 @@ STATUS: deployed
 After reaching the UI the first time you can login with username: admin and the random password generated during the installation.
 ```
 
-## [명령 5] 설치 확인
+## [명령 5] [server1] 설치 확인
 
 ```bash
 kubectl get all --namespace myargocd
@@ -79,7 +79,7 @@ kubectl get all --namespace myargocd
 
 - 파드가 모두 `Running`이면 된다. `service/argo-cd-...-argocd-server`가 `ClusterIP`인 것을 확인한다.
 
-## [명령 6] 서비스를 LoadBalancer로 바꾸기
+## [명령 6] [server1] 서비스를 LoadBalancer로 바꾸기
 
 ```bash
 kubectl patch svc {릴리스 이름}-argocd-server -n myargocd -p '{"spec": {"type": "LoadBalancer"}}'
@@ -96,7 +96,7 @@ service/argo-cd-1700011433-argocd-server patched
 argo-cd-1700011433-argocd-server   LoadBalancer   10.106.113.173   10.0.2.21   80:30209/TCP,443:30190/TCP   4m6s
 ```
 
-## [명령 7] 초기 비밀번호 확인
+## [명령 7] [server1] 초기 비밀번호 확인
 
 ```bash
 kubectl -n myargocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d
@@ -105,7 +105,7 @@ kubectl -n myargocd get secret argocd-initial-admin-secret -o jsonpath="{.data.p
 - 시크릿에 저장된 값은 base64로 인코딩되어 있어서 `base64 -d`로 풀어서 본다.
 - 출력된 문자열(줄바꿈 없이 프롬프트 바로 앞에 붙어 나온다)을 메모한다.
 
-## [단계 1] VirtualBox 포트 포워딩 추가
+## [단계 1] [윈도우] VirtualBox 포트 포워딩 추가
 도구 → NAT Networks → `NatNetwork` → 포트 포워딩 → `+`
 
 | 이름 | 프로토콜 | 호스트 IP | 호스트 포트 | 게스트 IP | 게스트 포트 |
@@ -114,7 +114,7 @@ kubectl -n myargocd get secret argocd-initial-admin-secret -o jsonpath="{.data.p
 
 - 게스트 IP는 [명령 6]에서 받은 EXTERNAL-IP로 쓴다.
 
-## [단계 2] 로그인
+## [단계 2] [윈도우] 로그인
 - 브라우저 `127.0.0.1:2001` → "연결이 비공개로 설정되어 있지 않습니다" 경고 → **고급** → **127.0.0.1(안전하지 않음)(으)로 이동**.
 - Username `admin`, Password는 [명령 7]의 값 → **SIGN IN**.
 - `No applications available to you just yet` 화면이 나오면 성공.

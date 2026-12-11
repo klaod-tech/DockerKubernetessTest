@@ -17,7 +17,7 @@
 
 ---
 
-## [명령 1] 볼륨 만들기
+## [명령 1] [server1] 볼륨 만들기
 
 ```bash
 docker volume ls
@@ -32,7 +32,7 @@ local     myvolume01
 ```
 - 앞 실습에서 생긴 이름 없는 볼륨(긴 영숫자 이름)이 더 보일 수 있다.
 
-## [명령 2] 볼륨을 붙여 postgres 실행 (`--mount`)
+## [명령 2] [server1] 볼륨을 붙여 postgres 실행 (`--mount`)
 
 ```bash
 docker container run -e POSTGRES_PASSWORD=mysecretpassword --mount type=volume,source=myvolume01,target=/var/lib/postgresql -d postgres
@@ -41,7 +41,7 @@ docker container ls
 
 - `source=myvolume01`: 붙일 볼륨. `target=/var/lib/postgresql`: 컨테이너 안에서 볼륨이 보일 위치.
 
-## [명령 3] 사용자 만들기
+## [명령 3] [server1] 사용자 만들기
 
 ```bash
 docker container exec -it {postgres 컨테이너 ID} /bin/bash
@@ -53,7 +53,7 @@ CREATE USER user01 PASSWORD '1234' SUPERUSER;
 
 - `\du`: 사용자 목록을 본다. `user01`이 있어야 한다.
 
-## [명령 4] 데이터 폴더 보기 (컨테이너 안)
+## [명령 4] [server1] 데이터 폴더 보기 (컨테이너 안)
 
 ```bash
 cd /var/lib/postgresql/18/docker/
@@ -64,7 +64,7 @@ exit
 - PostgreSQL 18의 데이터 폴더로 이동한다. 이 폴더는 볼륨(`/var/lib/postgresql`) 안에 있다.
 - `ls`에 `base`, `global`, `pg_wal`, `postgresql.conf` 등 DB 파일이 보인다.
 
-## [명령 5] 컨테이너 지우기 (호스트)
+## [명령 5] [server1] 컨테이너 지우기 (호스트)
 
 ```bash
 docker container ls
@@ -72,7 +72,7 @@ docker container stop {postgres 컨테이너 ID}
 docker container rm {postgres 컨테이너 ID}
 ```
 
-## [명령 6] 같은 볼륨으로 새 컨테이너 (`-v`)
+## [명령 6] [server1] 같은 볼륨으로 새 컨테이너 (`-v`)
 
 ```bash
 docker container run -e POSTGRES_PASSWORD=mysecretpassword -v myvolume01:/var/lib/postgresql -d postgres
@@ -81,7 +81,7 @@ docker container ls
 
 - [명령 2]와 같은 연결을 `-v`로 짧게 썼다.
 
-## [명령 7] 사용자가 남았는지 확인
+## [명령 7] [server1] 사용자가 남았는지 확인
 
 ```bash
 docker exec -it {새 postgres 컨테이너 ID} /bin/bash
@@ -100,7 +100,7 @@ exit
 ```
 - 컨테이너를 지웠는데도 `user01`이 있다. 데이터가 볼륨에 남았기 때문이다.
 
-## [명령 8] 볼륨 정보 보기 (호스트)
+## [명령 8] [server1] 볼륨 정보 보기 (호스트)
 
 ```bash
 docker volume inspect myvolume01
@@ -122,7 +122,7 @@ docker volume inspect myvolume01
 ```
 - `Mountpoint`: 볼륨이 호스트에 실제로 저장된 위치이다. `CreatedAt`은 만든 시간이라 내 값은 다르다.
 
-## [명령 9] 호스트에서 볼륨 안 보기
+## [명령 9] [server1] 호스트에서 볼륨 안 보기
 
 ```bash
 sudo -i
@@ -135,7 +135,7 @@ exit
 - `ls`에서 PostgreSQL 데이터(18 이미지는 `18` 폴더)가 보인다.
 - `exit`: root에서 `eevee`로 돌아온다.
 
-## [명령 10] 정리
+## [명령 10] [server1] 정리
 
 ```bash
 docker container ls

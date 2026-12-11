@@ -15,7 +15,7 @@
 
 ---
 
-## [명령 1] tmpfs로 postgres 실행
+## [명령 1] [server1] tmpfs로 postgres 실행
 
 ```bash
 docker container run \
@@ -29,7 +29,7 @@ docker container ls
 - `type=tmpfs,destination=경로`: 컨테이너의 그 경로를 메모리에 만든다. tmpfs는 호스트 쪽이 없어서 `source`를 쓰지 않는다.
 - PostgreSQL 18의 데이터 폴더(`/var/lib/postgresql/18/docker`)를 메모리에 둔다.
 
-## [명령 2] 마운트 정보 보기
+## [명령 2] [server1] 마운트 정보 보기
 
 ```bash
 docker inspect {내 컨테이너 이름} --format '{{ json .Mounts }}'
@@ -45,7 +45,7 @@ docker container ls
 ```
 - `Type`이 `tmpfs`이고 `Source`가 비어 있다. 호스트 쪽 저장 위치가 없다는 뜻이다.
 
-## [명령 3] 정리
+## [명령 3] [server1] 정리
 
 ```bash
 docker container stop {postgres 컨테이너 ID}

@@ -11,7 +11,7 @@
 
 ---
 
-## [명령 1] ex06 만들기 (PostgreSQL)
+## [명령 1] [server1] ex06 만들기 (PostgreSQL)
 
 ```bash
 cd work/ch05/
@@ -20,7 +20,7 @@ mkdir ex06
 cd ex06
 ```
 
-## [파일] \~/work/ch05/ex06/Dockerfile
+## [파일] [server1] \~/work/ch05/ex06/Dockerfile
 
 ```bash
 vim Dockerfile
@@ -30,7 +30,7 @@ vim Dockerfile
 FROM postgres:15.4
 ```
 
-## [명령 2] 빌드하고 볼륨 연결해 실행
+## [명령 2] [server1] 빌드하고 볼륨 연결해 실행
 
 ```bash
 docker image build . -t mypostgres03
@@ -44,7 +44,7 @@ docker container stop {mypostgres03 컨테이너 ID}
 
 - 잘 켜지는지만 확인하고 멈춘다. 실제 연결은 [명령 7]에서 이름을 붙여 다시 실행한다.
 
-## [명령 3] ex07 만들기 (ex05 + ex06 복사)
+## [명령 3] [server1] ex07 만들기 (ex05 + ex06 복사)
 
 ```bash
 cd ~/work/ch05
@@ -66,7 +66,7 @@ ls
 | `ex07/myNginx03` | `Dockerfile`, `default.conf` (05와 같음) |
 | `ex07/myPostgres03` | `Dockerfile` (ex06과 같음) |
 
-## [파일] \~/work/ch05/ex07/myDjango03/myapp/myapp/settings.py (DATABASES 부분)
+## [파일] [server1] \~/work/ch05/ex07/myDjango03/myapp/myapp/settings.py (DATABASES 부분)
 
 ```bash
 cd myDjango03/
@@ -93,7 +93,7 @@ DATABASES = {
 - `PASSWORD`: 컨테이너 실행 때 넣을 `POSTGRES_PASSWORD`와 같아야 한다.
 - `HOST`: PostgreSQL 컨테이너 이름(`--name postgrestest`).
 
-## [파일] \~/work/ch05/ex07/myDjango03/requirements.txt
+## [파일] [server1] \~/work/ch05/ex07/myDjango03/requirements.txt
 
 ```bash
 cd ../..
@@ -110,14 +110,14 @@ psycopg2==2.9.9
 - `psycopg2`: django가 PostgreSQL에 접속할 때 쓰는 라이브러리를 추가한다.
 - `Dockerfile`은 05(myDjango02)와 같아서 고치지 않는다.
 
-## [명령 4] django 이미지 빌드
+## [명령 4] [server1] django 이미지 빌드
 
 ```bash
 docker image build . -t myweb03
 docker image ls
 ```
 
-## [명령 5] Nginx 이미지 빌드
+## [명령 5] [server1] Nginx 이미지 빌드
 
 ```bash
 cd ~/work/ch05/ex07/
@@ -129,14 +129,14 @@ docker image ls
 
 - `default.conf`, `Dockerfile` 모두 05와 같다. 이름만 `mynginx03`으로 새로 빌드한다.
 
-## [명령 6] 네트워크 만들기
+## [명령 6] [server1] 네트워크 만들기
 
 ```bash
 docker network create mynetwork03
 docker network ls
 ```
 
-## [명령 7] PostgreSQL 컨테이너 실행
+## [명령 7] [server1] PostgreSQL 컨테이너 실행
 
 ```bash
 docker container run --name postgrestest \
@@ -149,7 +149,7 @@ docker container ls
 
 - 다섯 줄을 한 번에 붙여 넣는다(줄 끝 `\`로 이어짐).
 
-## [명령 8] django, Nginx 컨테이너 실행
+## [명령 8] [server1] django, Nginx 컨테이너 실행
 
 ```bash
 docker container run -d --name djangotest --network mynetwork03 myweb03
@@ -160,7 +160,7 @@ docker container ls
 - 05에서 쓴 `djangotest`, `nginxtest` 컨테이너가 남아 있으면 이름이 겹쳐 실패한다([troubleshooting.md](troubleshooting.md)).
 - 세 컨테이너가 모두 `Up`이면 된다. 브라우저 `127.0.0.1:80` → django 로켓 화면.
 
-## [명령 9] django–PostgreSQL 연결 확인
+## [명령 9] [server1] django–PostgreSQL 연결 확인
 
 ```bash
 docker container exec -it {djangotest ID} /bin/bash
@@ -175,7 +175,7 @@ exit
 - `makemigrations`: 바뀐 모델이 없으면 `No changes detected`.
 - `migrate`: PostgreSQL에 django 기본 표를 만든다. `OK`가 여러 줄 나온다.
 
-## [명령 10] 정리
+## [명령 10] [server1] 정리
 
 ```bash
 docker container stop {nginxtest ID} {djangotest ID} {postgrestest ID}

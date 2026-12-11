@@ -10,7 +10,7 @@
 
 ---
 
-## [명령 1] ex12 폴더
+## [명령 1] [server1] ex12 폴더
 
 ```bash
 cd ~/work/ch09
@@ -19,7 +19,7 @@ cd ex12
 cp ../ex01/nginx-test01.yml .
 ```
 
-## [파일] \~/work/ch09/ex12/statefulset-service.yml
+## [파일] [server1] \~/work/ch09/ex12/statefulset-service.yml
 
 ```bash
 vim statefulset-service.yml
@@ -42,7 +42,7 @@ spec:
 
 - `clusterIP: None`: 대표 IP를 만들지 않는 헤드리스 서비스.
 
-## [파일] \~/work/ch09/ex12/statefulset-web01.yml
+## [파일] [server1] \~/work/ch09/ex12/statefulset-web01.yml
 
 ```bash
 vim statefulset-web01.yml
@@ -72,7 +72,7 @@ spec:
 - `kind: StatefulSet`, `replicas: 3`.
 - `serviceName`: 위 헤드리스 서비스 이름과 같아야 한다.
 
-## [명령 2] 실행
+## [명령 2] [server1] 실행
 
 ```bash
 kubectl apply -f statefulset-service.yml
@@ -89,7 +89,7 @@ pod/sfs-test01-2   1/1     Running   0          10s   192.168.131.11
 service/sfs-service01   ClusterIP   None   <none>   80/TCP
 ```
 
-## [명령 3] 테스트 파드에서 접속
+## [명령 3] [server1] 테스트 파드에서 접속
 
 ```bash
 kubectl apply -f nginx-test01.yml
@@ -100,7 +100,7 @@ exit
 
 - `{...}`에는 [명령 2] 출력의 파드 IP를 넣는다.
 
-## [파일] \~/work/ch09/ex12/statefulset-web02.yml
+## [파일] [server1] \~/work/ch09/ex12/statefulset-web02.yml
 
 ```bash
 vim statefulset-web02.yml
@@ -129,7 +129,7 @@ spec:
 
 - `replicas`만 2로 줄였다.
 
-## [명령 4] 개수 줄이기
+## [명령 4] [server1] 개수 줄이기
 
 ```bash
 kubectl apply -f statefulset-web02.yml
@@ -138,7 +138,7 @@ kubectl get pod
 
 - 가장 큰 번호인 `sfs-test01-2`가 지워진다.
 
-## [명령 5] 정리
+## [명령 5] [server1] 정리
 
 ```bash
 kubectl delete pods --all
@@ -150,7 +150,7 @@ kubectl get all
 
 ---
 
-## [파일] \~/work/ch09/ex12/statefulset-vol01-pv.yml
+## [파일] [server1] \~/work/ch09/ex12/statefulset-vol01-pv.yml
 
 ```bash
 vim statefulset-vol01-pv.yml
@@ -175,7 +175,7 @@ spec:
 
 - 04 문서의 hostPath 폴더(`~/work/volhost01`)를 PV로 쓴다.
 
-## [파일] \~/work/ch09/ex12/statefulset-vol02.yml
+## [파일] [server1] \~/work/ch09/ex12/statefulset-vol02.yml
 
 ```bash
 vim statefulset-vol02.yml
@@ -216,7 +216,7 @@ spec:
 
 - `volumeClaimTemplates`: 파드마다 `sfs-vol01-sfs-test01-0` 같은 이름의 PVC(20Mi)를 만든다.
 
-## [명령 6] 실행
+## [명령 6] [server1] 실행
 
 ```bash
 kubectl apply -f statefulset-vol01-pv.yml
@@ -232,7 +232,7 @@ persistentvolume/pv-sfs01   100Mi   RWO   Retain   Bound   default/sfs-vol01-sfs
 persistentvolumeclaim/sfs-vol01-sfs-test01-0   Bound   pv-sfs01   100Mi   RWO   pv-sfs-test01
 ```
 
-## [파일] \~/work/ch09/ex12/statefulset-vol03.yml
+## [파일] [server1] \~/work/ch09/ex12/statefulset-vol03.yml
 
 ```bash
 vim statefulset-vol03.yml
@@ -273,7 +273,7 @@ spec:
 
 - `replicas`만 2로 늘렸다.
 
-## [명령 7] 파드 2개로 늘리기
+## [명령 7] [server1] 파드 2개로 늘리기
 
 ```bash
 kubectl apply -f statefulset-vol03.yml
@@ -291,7 +291,7 @@ Events:
   Normal  FailedBinding  ...  no persistent volumes available for this claim ...
 ```
 
-## [명령 8] 정리
+## [명령 8] [server1] 정리
 
 ```bash
 kubectl delete pods --all
